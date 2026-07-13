@@ -1,0 +1,2010 @@
+<title>GridPos — Platform Overview &amp; Complete Features</title>
+<style>
+:root{
+  --bg:#0a0a0f; --bg2:#111118; --bg3:#1a1a24; --surface:#15151f; --surface2:#1c1c28;
+  --text:#f1f5f9; --text2:#a9b2c3; --text3:#6b7385; --border:#262633; --border2:#333345;
+  --indigo:#6366f1; --violet:#8b5cf6; --cyan:#06b6d4; --green:#10b981; --orange:#f59e0b; --red:#ef4444;
+  --grad:linear-gradient(135deg,#818cf8 0%,#a78bfa 45%,#22d3ee 100%);
+  --gradflat:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#06b6d4);
+  --code-bg:#1c1c28; --shadow:0 10px 40px -12px rgba(0,0,0,.6);
+  --maxw:1120px;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#ffffff; --bg2:#f8fafc; --bg3:#f1f5f9; --surface:#ffffff; --surface2:#f8fafc;
+    --text:#0f172a; --text2:#475569; --text3:#94a3b8; --border:#e2e8f0; --border2:#cbd5e1;
+    --grad:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#06b6d4 100%);
+    --code-bg:#f1f5f9; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#ffffff; --bg2:#f8fafc; --bg3:#f1f5f9; --surface:#ffffff; --surface2:#f8fafc;
+  --text:#0f172a; --text2:#475569; --text3:#94a3b8; --border:#e2e8f0; --border2:#cbd5e1;
+  --grad:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#06b6d4 100%);
+  --code-bg:#f1f5f9; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+}
+:root[data-theme="dark"]{
+  --bg:#0a0a0f; --bg2:#111118; --bg3:#1a1a24; --surface:#15151f; --surface2:#1c1c28;
+  --text:#f1f5f9; --text2:#a9b2c3; --text3:#6b7385; --border:#262633; --border2:#333345;
+  --grad:linear-gradient(135deg,#818cf8 0%,#a78bfa 45%,#22d3ee 100%);
+  --code-bg:#1c1c28; --shadow:0 10px 40px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+a{color:inherit}
+code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--border);padding:1px 5px;border-radius:5px;color:var(--text2)}
+
+/* layout with sticky sidebar nav */
+.shell{display:grid;grid-template-columns:246px 1fr;gap:0;max-width:1360px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border);padding:20px 14px 60px;background:var(--bg2)}
+.side .brand{display:flex;align-items:center;gap:9px;padding:6px 8px 16px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.side .brand .logo{width:26px;height:26px;border-radius:7px;background:var(--gradflat);flex:none;box-shadow:0 4px 14px -4px rgba(99,102,241,.7)}
+.side nav{display:flex;flex-direction:column;gap:1px}
+.side nav a{font-size:12.8px;color:var(--text2);text-decoration:none;padding:6px 9px;border-radius:7px;border-left:2px solid transparent;line-height:1.3}
+.side nav a:hover{background:var(--bg3);color:var(--text)}
+.side nav a.navpart{margin-top:12px;font-weight:700;color:var(--text);text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.main{min-width:0}
+@media (max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}}
+
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;height:52px;padding:0 22px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar .mbrand{display:none;font-weight:800;align-items:center;gap:8px}
+.topbar .mbrand .logo{width:22px;height:22px;border-radius:6px;background:var(--gradflat)}
+@media (max-width:900px){.topbar .mbrand{display:flex}}
+.topbar .spacer{margin-left:auto}
+.tbtn{border:1px solid var(--border2);background:var(--surface);color:var(--text2);height:34px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.tbtn:hover{color:var(--text);border-color:var(--indigo)}
+.themeToggle{width:34px;padding:0;justify-content:center;font-size:15px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:76px 24px 52px;border-bottom:1px solid var(--border)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 78% -10%,rgba(139,92,246,.20),transparent 60%),radial-gradient(50% 90% at 10% 0%,rgba(6,182,212,.14),transparent 55%);pointer-events:none}
+.hero .inner{position:relative;max-width:var(--maxw);margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);font-weight:600}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.03;letter-spacing:-1.2px;font-weight:820;margin:16px 0 0;max-width:17ch;text-wrap:balance}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{margin:20px 0 0;font-size:clamp(16px,2vw,19px);color:var(--text2);max-width:64ch;line-height:1.62}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{font-family:var(--mono);font-size:11.5px;color:var(--text2);background:var(--surface);border:1px solid var(--border);padding:5px 11px;border-radius:999px}
+
+/* stat band */
+.statband{border-bottom:1px solid var(--border);background:var(--bg2)}
+.statband .row{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:22px 20px;border-left:1px solid var(--border)}
+.stat:first-child{border-left:none}
+.stat .n{font-size:36px;font-weight:820;letter-spacing:-1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat .l{margin-top:5px;font-size:12.5px;color:var(--text2)}
+@media (max-width:720px){.statband .row{grid-template-columns:repeat(2,1fr)}.stat:nth-child(odd){border-left:none}.stat{border-top:1px solid var(--border)}.stat:nth-child(-n+2){border-top:none}}
+
+/* diagrams */
+.diagrams{max-width:var(--maxw);margin:0 auto;padding:56px 24px 8px}
+.diagrams > h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.5px;font-weight:800;margin:0 0 6px}
+.diagrams > p.sub{color:var(--text2);margin:0 0 28px;max-width:58ch}
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px 22px 14px;margin-bottom:22px;box-shadow:var(--shadow)}
+.diagram h3{margin:0 0 3px;font-size:16.5px;font-weight:720;letter-spacing:-.2px}
+.diagram .dcap{margin:0 0 16px;font-size:13px;color:var(--text2)}
+.flowscroll{overflow-x:auto}
+svg.flow{width:100%;min-width:640px;height:auto;display:block}
+/* svg node styles */
+.dnode{fill:var(--surface2);stroke:var(--border2);stroke-width:1.2}
+.dlane{fill:var(--bg3);stroke:var(--border);stroke-width:1}
+.dpanel{fill:color-mix(in srgb,var(--indigo) 8%,var(--surface));stroke:var(--indigo);stroke-width:1.4}
+.ddata{fill:var(--bg3);stroke:var(--border2);stroke-width:1.2}
+.dintg{fill:var(--surface2);stroke:var(--border2);stroke-width:1.2}
+.dchan{fill:color-mix(in srgb,var(--cyan) 12%,var(--surface));stroke:var(--cyan);stroke-width:1.2}
+.dstep{fill:color-mix(in srgb,var(--indigo) 10%,var(--surface));stroke:var(--indigo);stroke-width:1.2}
+.daccent{fill:color-mix(in srgb,var(--indigo) 16%,var(--surface));stroke:var(--indigo);stroke-width:1.3}
+.dviolet{fill:color-mix(in srgb,var(--violet) 14%,var(--surface));stroke:var(--violet);stroke-width:1.3}
+.dcyan{fill:color-mix(in srgb,var(--cyan) 14%,var(--surface));stroke:var(--cyan);stroke-width:1.3}
+.dgreen{fill:color-mix(in srgb,var(--green) 14%,var(--surface));stroke:var(--green);stroke-width:1.3}
+.dorange{fill:color-mix(in srgb,var(--orange) 15%,var(--surface));stroke:var(--orange);stroke-width:1.3}
+.dt{fill:var(--text);font-weight:700;text-anchor:middle;font-family:var(--sans)}
+.ds{fill:var(--text2);font-size:10.5px;text-anchor:middle;font-family:var(--sans)}
+.dgl{fill:var(--text3);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:var(--mono)}
+.dedge{stroke:var(--border2);stroke-width:1.6;fill:none}
+.dedge.faint{stroke:var(--border);stroke-width:1.1;opacity:.7}
+.dedge.dash{stroke-dasharray:5 4;stroke:var(--violet)}
+.ahfill{fill:var(--border2)}
+
+/* doc content */
+.doc{max-width:var(--maxw);margin:0 auto;padding:20px 24px 40px}
+.doc-section{padding:30px 0;border-top:1px solid var(--border)}
+.doc-section .sec-inner{scroll-margin-top:64px}
+.sec-title{font-size:clamp(22px,3vw,29px);font-weight:800;letter-spacing:-.5px;margin:0 0 16px;padding-left:14px;border-left:4px solid transparent;border-image:var(--gradflat) 1;text-wrap:balance}
+.part-banner{border-top:2px solid transparent;background:linear-gradient(180deg,color-mix(in srgb,var(--indigo) 7%,transparent),transparent);border-radius:16px;margin-top:24px}
+.part-title{font-size:clamp(22px,3.4vw,30px);font-weight:820;letter-spacing:-.4px;margin:8px 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.doc h3{font-size:18px;font-weight:740;letter-spacing:-.2px;margin:26px 0 8px;color:var(--text)}
+.doc h4{font-size:14.5px;font-weight:700;margin:18px 0 6px;color:var(--text2);text-transform:none}
+.doc p{color:var(--text2);margin:8px 0}
+.doc blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--violet);background:var(--surface2);border-radius:0 10px 10px 0;color:var(--text2)}
+.doc ul{margin:8px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.doc ul.nested{margin:4px 0 4px 18px;gap:4px}
+.doc li{position:relative;padding-left:17px;color:var(--text2);font-size:14.2px;line-height:1.5}
+.doc li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:1px;background:var(--indigo);transform:rotate(45deg)}
+.doc ul.nested li::before{background:var(--cyan)}
+.doc li strong,.doc p strong{color:var(--text);font-weight:680}
+.tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:480px}
+th{text-align:left;background:var(--bg3);color:var(--text);font-weight:700;padding:10px 14px;border-bottom:1px solid var(--border)}
+td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text2)}
+tr:last-child td{border-bottom:none}
+td strong{color:var(--text)}
+
+footer{border-top:1px solid var(--border);padding:26px 24px 60px;background:var(--bg2)}
+footer .inner{max-width:var(--maxw);margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:var(--text3);font-family:var(--mono);font-size:11.5px}
+footer .inner b{color:var(--text2)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:5px}
+</style>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="logo"></span>GridPos</div>
+    <nav aria-label="Contents">
+      <a href="#top">Overview</a>
+      <a href="#flows">Platform Flows</a>
+      <a href="#1-platform-architecture-technology-stack" class="">1. Platform Architecture &amp; Technology Stack</a>
+<a href="#2-application-component-inventory" class="">2. Application &amp; Component Inventory</a>
+<a href="#core-commerce-store-backend" class="">Core Commerce &amp; Store Backend</a>
+<a href="#ai-marketing-customer-engagement-backend" class="">AI, Marketing &amp; Customer Engagement Backend</a>
+<a href="#customer-facing-ordering-api" class="">Customer-Facing Ordering API (`customer-modules`)</a>
+<a href="#workforce-delivery-billing-integrations-backend" class="">Workforce, Delivery, Billing &amp; Integrations Backend</a>
+<a href="#super-admin-platform-backend" class="">Super-Admin Platform Backend</a>
+<a href="#admin-panel" class="">Admin Panel (Web Dashboard)</a>
+<a href="#super-admin-web-console" class="">Super-Admin Web Console</a>
+<a href="#customer-web-ordering-app" class="">Customer Web Ordering App</a>
+<a href="#mobile-apps" class="">Mobile Apps (React Native)</a>
+<a href="#part-ii-feature-deep-dives-ancillary-apps" class="navpart">Part II — Feature Deep-Dives &amp; Ancillary Apps</a>
+<a href="#platform-capabilities" class="">Platform Capabilities (from design / implementation docs)</a>
+<a href="#marketing-site-ancillary-apps" class="">Marketing Site &amp; Ancillary Apps</a>
+<a href="#data-model-appendix" class="">Data Model Appendix</a>
+<a href="#notes-on-scope" class="">Notes on Scope</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <div class="topbar" id="top">
+      <span class="mbrand"><span class="logo"></span>GridPos</span>
+      <span class="spacer"></span>
+      <a class="tbtn" href="#flows">Flows</a>
+      <a class="tbtn" href="#core-commerce-store-backend">Features</a>
+      <button class="tbtn themeToggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☾</button>
+    </div>
+
+    <header class="hero">
+      <div class="inner">
+        <div class="eyebrow">Restaurant Operating System · Multi-tenant SaaS</div>
+        <h1>One platform to <span class="g">run the whole restaurant.</span></h1>
+        <p class="lede">GridPos is not a single app — it's an entire ecosystem. Point of sale, online &amp; phone ordering, kitchen operations, inventory, workforce &amp; payroll, marketing, loyalty, delivery, AI voice agents, and a complete SaaS control plane to sell and operate it all. Built Australia-first, chain-ready.</p>
+        <div class="tags">
+          <span class="tag">NestJS API</span><span class="tag">Next.js dashboards</span><span class="tag">React Native apps</span>
+          <span class="tag">Claude · GPT · ElevenLabs</span><span class="tag">Stripe · Tyro · Xero</span><span class="tag">PostgreSQL · Redis · Socket.IO</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="statband"><div class="row"><div class="stat"><div class="n">11</div><div class="l">Apps &amp; surfaces</div></div>
+<div class="stat"><div class="n">65+</div><div class="l">Backend modules</div></div>
+<div class="stat"><div class="n">67</div><div class="l">Data models</div></div>
+<div class="stat"><div class="n">4</div><div class="l">Native apps</div></div>
+<div class="stat"><div class="n">3</div><div class="l">AI engines</div></div></div></div>
+
+    <section class="diagrams" id="flows">
+      <h2>Platform Flows</h2>
+      <p class="sub">How the pieces fit together — architecture and the core operational journeys, end to end.</p>
+
+      <div class="diagram">
+        <h3>System Architecture</h3>
+        <p class="dcap">Every client talks to one NestJS API, which fans out to shared data stores and third-party integrations.</p>
+        <div class="flowscroll"><svg viewBox="0 0 1040 460" class="flow" role="img" aria-label="System architecture"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 9 5 L 0 9 z" class="ahfill"/></marker>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6366f1"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/>
+</linearGradient>
+</defs>
+<text x="20" y="26" class="dgl">Clients</text>
+<rect x="20" y="44" width="180" height="46" rx="11" class="dnode"/><text x="110.0" y="71.0" class="dt" font-size="13">POS Terminal</text>
+<path d="M 203 67.0 L 372 230" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="100" width="180" height="46" rx="11" class="dnode"/><text x="110.0" y="127.0" class="dt" font-size="13">Admin Web</text>
+<path d="M 203 123.0 L 372 230" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="156" width="180" height="46" rx="11" class="dnode"/><text x="110.0" y="183.0" class="dt" font-size="13">Admin Mobile</text>
+<path d="M 203 179.0 L 372 230" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="212" width="180" height="46" rx="11" class="dnode"/><text x="110.0" y="239.0" class="dt" font-size="13">Employee App</text>
+<path d="M 203 235.0 L 372 230" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="268" width="180" height="46" rx="11" class="dnode"/><text x="110.0" y="295.0" class="dt" font-size="13">Customer Web</text>
+<path d="M 203 291.0 L 372 230" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="324" width="180" height="46" rx="11" class="dnode"/><text x="110.0" y="351.0" class="dt" font-size="13">Customer / Kiosk</text>
+<path d="M 203 347.0 L 372 230" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="380" width="180" height="46" rx="11" class="dnode"/><text x="110.0" y="407.0" class="dt" font-size="13">TV Signage</text>
+<path d="M 203 403.0 L 372 230" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="378" y="44" width="286" height="372" rx="16" class="dpanel"/>
+<text x="521" y="78" class="dt" font-size="16">GridPos API</text>
+<text x="521" y="98" class="ds">NestJS · REST · Swagger</text>
+<rect x="398" y="120" width="246" height="34" rx="11" class="dlane"/><text x="521.0" y="141.0" class="dt" font-size="12">POS modules</text>
+<rect x="398" y="164" width="246" height="34" rx="11" class="dlane"/><text x="521.0" y="185.0" class="dt" font-size="12">Customer modules</text>
+<rect x="398" y="208" width="246" height="34" rx="11" class="dlane"/><text x="521.0" y="229.0" class="dt" font-size="12">Employee-app modules</text>
+<rect x="398" y="252" width="246" height="34" rx="11" class="dlane"/><text x="521.0" y="273.0" class="dt" font-size="12">Super-Admin modules</text>
+<rect x="398" y="296" width="246" height="34" rx="11" class="dlane"/><text x="521.0" y="317.0" class="dt" font-size="12">65+ feature modules</text>
+<rect x="398" y="340" width="246" height="34" rx="11" class="dlane"/><text x="521.0" y="361.0" class="dt" font-size="12">Socket.IO realtime</text>
+<path d="M 664 230 L 687 230" class="dedge" marker-end="url(#ah)"/>
+<text x="700" y="26" class="dgl">Data &amp; Integrations</text>
+<rect x="700" y="44" width="320" height="40" rx="11" class="ddata"/><text x="860.0" y="68.0" class="dt" font-size="13">PostgreSQL  ·  Prisma</text>
+<rect x="700" y="92" width="320" height="40" rx="11" class="ddata"/><text x="860.0" y="116.0" class="dt" font-size="12">Redis  ·  cache · quotas · rate-limit</text>
+<rect x="700" y="148" width="152" height="52" rx="11" class="dintg"/><text x="776.0" y="178.0" class="dt" font-size="12">Stripe</text>
+<rect x="864" y="148" width="152" height="52" rx="11" class="dintg"/><text x="940.0" y="178.0" class="dt" font-size="12">Tyro</text>
+<rect x="700" y="214" width="152" height="52" rx="11" class="dintg"/><text x="776.0" y="244.0" class="dt" font-size="12">Xero</text>
+<rect x="864" y="214" width="152" height="52" rx="11" class="dintg"/><text x="940.0" y="244.0" class="dt" font-size="12">ElevenLabs</text>
+<rect x="700" y="280" width="152" height="52" rx="11" class="dintg"/><text x="776.0" y="310.0" class="dt" font-size="12">Twilio</text>
+<rect x="864" y="280" width="152" height="52" rx="11" class="dintg"/><text x="940.0" y="310.0" class="dt" font-size="12">DoorDash · Uber</text>
+<rect x="700" y="346" width="152" height="52" rx="11" class="dintg"/><text x="776.0" y="376.0" class="dt" font-size="12">Mapbox · FCM</text>
+<rect x="864" y="346" width="152" height="52" rx="11" class="dintg"/><text x="940.0" y="376.0" class="dt" font-size="12">Apple/Google Wallet</text>
+</svg></div>
+      </div>
+
+      <div class="diagram">
+        <h3>Order Lifecycle</h3>
+        <p class="dcap">Any channel opens an order; it flows through kitchen, payment, stock &amp; loyalty, fulfilment, and a review request.</p>
+        <div class="flowscroll"><svg viewBox="0 0 1040 300" class="flow" role="img" aria-label="Order lifecycle"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 9 5 L 0 9 z" class="ahfill"/></marker>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6366f1"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/>
+</linearGradient>
+</defs>
+<rect x="20" y="20" width="150" height="36" rx="11" class="dchan"/><text x="95.0" y="42.0" class="dt" font-size="12">In-store POS</text>
+<path d="M 173 38 L 214 150" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="64" width="150" height="36" rx="11" class="dchan"/><text x="95.0" y="86.0" class="dt" font-size="12">Online Web</text>
+<path d="M 173 82 L 214 150" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="108" width="150" height="36" rx="11" class="dchan"/><text x="95.0" y="130.0" class="dt" font-size="12">AI Voice</text>
+<path d="M 173 126 L 214 150" class="dedge faint" marker-end="url(#ah)"/>
+<rect x="20" y="152" width="150" height="36" rx="11" class="dchan"/><text x="95.0" y="174.0" class="dt" font-size="12">Self-Kiosk</text>
+<path d="M 173 170 L 214 150" class="dedge faint" marker-end="url(#ah)"/>
+<text x="20" y="14" class="dgl">Channels</text>
+<rect x="220" y="132" width="122" height="60" rx="11" class="dstep"/><text x="281.0" y="158.0" class="dt" font-size="13">Order Created</text><text x="281.0" y="175.0" class="ds">validated</text>
+<path d="M 345 162.0 L 359 162.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="362" y="132" width="122" height="60" rx="11" class="dstep"/><text x="423.0" y="158.0" class="dt" font-size="13">Kitchen</text><text x="423.0" y="175.0" class="ds">KOT routed</text>
+<path d="M 487 162.0 L 501 162.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="504" y="132" width="122" height="60" rx="11" class="dviolet"/><text x="565.0" y="158.0" class="dt" font-size="13">Payment</text><text x="565.0" y="175.0" class="ds">Tyro / Stripe</text>
+<path d="M 629 162.0 L 643 162.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="646" y="132" width="122" height="60" rx="11" class="dgreen"/><text x="707.0" y="158.0" class="dt" font-size="13">Inventory −</text><text x="707.0" y="175.0" class="ds">Loyalty +</text>
+<path d="M 771 162.0 L 785 162.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="788" y="132" width="122" height="60" rx="11" class="dcyan"/><text x="849.0" y="158.0" class="dt" font-size="13">Fulfilment</text><text x="849.0" y="175.0" class="ds">pickup / delivery</text>
+<path d="M 913 162.0 L 927 162.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="930" y="132" width="122" height="60" rx="11" class="dorange"/><text x="991.0" y="158.0" class="dt" font-size="13">Review</text><text x="991.0" y="175.0" class="ds">request sent</text>
+</svg></div>
+      </div>
+
+      <div class="diagram">
+        <h3>AI Voice Ordering</h3>
+        <p class="dcap">A phone call is bridged to a conversational agent whose tools read and write live GridPos data to place the order.</p>
+        <div class="flowscroll"><svg viewBox="0 0 1040 250" class="flow" role="img" aria-label="AI voice ordering flow"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 9 5 L 0 9 z" class="ahfill"/></marker>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6366f1"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/>
+</linearGradient>
+</defs>
+<rect x="20" y="70" width="150" height="64" rx="11" class="dchan"/><text x="95.0" y="98.0" class="dt" font-size="13">Customer calls</text><text x="95.0" y="115.0" class="ds">phone</text>
+<path d="M 173 102.0 L 189 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="192" y="70" width="150" height="64" rx="11" class="dnode"/><text x="267.0" y="98.0" class="dt" font-size="13">Twilio</text><text x="267.0" y="115.0" class="ds">voice bridge</text>
+<path d="M 345 102.0 L 361 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="364" y="70" width="150" height="64" rx="11" class="dviolet"/><text x="439.0" y="98.0" class="dt" font-size="13">ElevenLabs Agent</text><text x="439.0" y="115.0" class="ds">conversational AI</text>
+<path d="M 517 102.0 L 533 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="536" y="70" width="150" height="64" rx="11" class="daccent"/><text x="611.0" y="98.0" class="dt" font-size="13">Tool webhooks</text><text x="611.0" y="115.0" class="ds">menu · order · loyalty</text>
+<path d="M 689 102.0 L 705 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="708" y="70" width="150" height="64" rx="11" class="dstep"/><text x="783.0" y="98.0" class="dt" font-size="13">GridPos API</text><text x="783.0" y="115.0" class="ds">order placed</text>
+<path d="M 861 102.0 L 877 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="880" y="70" width="150" height="64" rx="11" class="dgreen"/><text x="955.0" y="98.0" class="dt" font-size="13">Confirm</text><text x="955.0" y="115.0" class="ds">SMS + email</text>
+<text x="520" y="170" class="ds">tools call back into live menu, pricing, coupons &amp; customer data</text>
+<path d="M 783 138 C 708 180, 536 180, 611 138" class="dedge dash" marker-end="url(#ah)"/>
+</svg></div>
+      </div>
+
+      <div class="diagram">
+        <h3>Delivery Dispatch &amp; Live Tracking</h3>
+        <p class="dcap">Orders are batched to a driver, whose GPS pings stream to the customer's live tracking map in real time.</p>
+        <div class="flowscroll"><svg viewBox="0 0 1040 230" class="flow" role="img" aria-label="Delivery dispatch and tracking flow"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 9 5 L 0 9 z" class="ahfill"/></marker>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6366f1"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/>
+</linearGradient>
+</defs>
+<rect x="40" y="70" width="168" height="64" rx="11" class="dstep"/><text x="124.0" y="98.0" class="dt" font-size="13">Order Ready</text><text x="124.0" y="115.0" class="ds">for delivery</text>
+<path d="M 211 102.0 L 231 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="234" y="70" width="168" height="64" rx="11" class="daccent"/><text x="318.0" y="98.0" class="dt" font-size="13">Dispatch</text><text x="318.0" y="115.0" class="ds">batch → agent</text>
+<path d="M 405 102.0 L 425 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="428" y="70" width="168" height="64" rx="11" class="dviolet"/><text x="512.0" y="98.0" class="dt" font-size="13">Driver App</text><text x="512.0" y="115.0" class="ds">pick · transit · deliver</text>
+<path d="M 599 102.0 L 619 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="622" y="70" width="168" height="64" rx="11" class="dcyan"/><text x="706.0" y="98.0" class="dt" font-size="13">Socket.IO</text><text x="706.0" y="115.0" class="ds">GPS pings</text>
+<path d="M 793 102.0 L 813 102.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="816" y="70" width="168" height="64" rx="11" class="dgreen"/><text x="900.0" y="98.0" class="dt" font-size="13">Live Tracking</text><text x="900.0" y="115.0" class="ds">customer map</text>
+<text x="520" y="170" class="ds">SMS + email with a public tracking link fire on assignment</text>
+</svg></div>
+      </div>
+
+      <div class="diagram">
+        <h3>SaaS Subscription &amp; Tenant Lifecycle</h3>
+        <p class="dcap">From lead to active tenant — plans compose modules and limits, enforced by feature gating and metered usage.</p>
+        <div class="flowscroll"><svg viewBox="0 0 1040 230" class="flow" role="img" aria-label="SaaS subscription and tenant lifecycle"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 9 5 L 0 9 z" class="ahfill"/></marker>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6366f1"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/>
+</linearGradient>
+</defs>
+<rect x="20" y="72" width="150" height="62" rx="11" class="dorange"/><text x="95.0" y="99.0" class="dt" font-size="13">Lead</text><text x="95.0" y="116.0" class="ds">Grid Assist / signup</text>
+<path d="M 173 103.0 L 189 103.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="192" y="72" width="150" height="62" rx="11" class="daccent"/><text x="267.0" y="99.0" class="dt" font-size="13">Choose Plan</text><text x="267.0" y="116.0" class="ds">modules + limits</text>
+<path d="M 345 103.0 L 361 103.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="364" y="72" width="150" height="62" rx="11" class="dviolet"/><text x="439.0" y="99.0" class="dt" font-size="13">Stripe Checkout</text><text x="439.0" y="116.0" class="ds">first payment</text>
+<path d="M 517 103.0 L 533 103.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="536" y="72" width="150" height="62" rx="11" class="dgreen"/><text x="611.0" y="99.0" class="dt" font-size="13">Tenant ACTIVE</text><text x="611.0" y="116.0" class="ds">provisioned</text>
+<path d="M 689 103.0 L 705 103.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="708" y="72" width="150" height="62" rx="11" class="dcyan"/><text x="783.0" y="99.0" class="dt" font-size="13">Feature Gating</text><text x="783.0" y="116.0" class="ds">+ usage metering</text>
+<path d="M 861 103.0 L 877 103.0" class="dedge" marker-end="url(#ah)"/>
+<rect x="880" y="72" width="150" height="62" rx="11" class="dstep"/><text x="955.0" y="99.0" class="dt" font-size="13">Billing</text><text x="955.0" y="116.0" class="ds">renewals · add-ons</text>
+</svg></div>
+      </div>
+    </section>
+
+    <div class="doc">
+<section class="doc-section" id="1-platform-architecture-technology-stack"><div class="sec-inner">
+<h2 class="sec-title">1. Platform Architecture &amp; Technology Stack</h2>
+<ul>
+<li><strong>Monorepo</strong> (<code>@nrpos/*</code>) managed with <strong>Bun</strong> workspaces — apps + shared libraries (<code>common</code>, <code>core</code>, <code>prisma</code>).</li>
+<li><strong>Backend</strong>: NestJS (TypeScript) REST API with a large modular structure (POS modules, customer modules, employee-app modules, super-admin modules, and ~65 feature modules), Swagger-documented.</li>
+<li><strong>Databases &amp; realtime</strong>: PostgreSQL via <strong>Prisma</strong> ORM (67 data models), <strong>Redis</strong> for caching / rate-limiting / quota counters, <strong>Socket.IO</strong> WebSockets for live orders, delivery tracking, shift/task updates, notifications, and support chat.</li>
+<li><strong>Web frontends</strong>: <strong>Next.js</strong> — Admin Panel (owner/manager), Super-Admin console (platform operator), and the Customer Web Ordering storefront.</li>
+<li><strong>Mobile</strong>: <strong>React Native</strong> — PosSystem (till), AdminApp, EmployeeApp, customer-app/kiosk.</li>
+<li><strong>AI</strong>: Anthropic <strong>Claude</strong> (admin operations chatbot), <strong>OpenAI GPT-4o-mini</strong> (analytics, descriptions, forecasting, menu engineering), <strong>ElevenLabs</strong> conversational voice agents (phone ordering + platform support), <strong>Twilio</strong> telephony bridge.</li>
+<li><strong>Payments</strong>: <strong>Stripe</strong> (SaaS subscription billing only), <strong>Tyro</strong> (in-store EFTPOS terminal + Tyro Connect/nPay online card payments), Alipay (POS).</li>
+<li><strong>Integrations</strong>: <strong>Xero</strong> (payroll/accounting), <strong>DoorDash Drive</strong> &amp; <strong>Uber Direct</strong> (third-party delivery), <strong>Google Business Profile</strong> (reviews), <strong>Mapbox</strong> (maps/geocoding/distance), <strong>Firebase Cloud Messaging</strong> (push), <strong>Resend</strong> (email), Apple/Google <strong>Wallet</strong> (loyalty passes), AWS S3 / Google Cloud Storage / MinIO (media).</li>
+<li><strong>Deployment</strong>: multi-stage Docker (BuildKit) with health checks, GitHub Actions CI/CD to GHCR, Komodo-driven server pulls, AES-256-GCM encryption for stored secrets, and Husky quality gates (lint/commit/type-check).</li>
+<li><strong>Multi-tenancy</strong>: every domain object is scoped by <code>chainId</code> / <code>restaurantId</code>; feature access is gated by dynamic plan-modules + purchased add-ons enforced by <code>FeatureAccessService</code> and <code>@RequireModule</code> guards, with per-plan usage quotas.</li>
+</ul>
+</div></section>
+<section class="doc-section" id="2-application-component-inventory"><div class="sec-inner">
+<h2 class="sec-title">2. Application &amp; Component Inventory</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>#</th><th>Application</th><th>Type</th><th>Primary user</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>API</strong></td><td>NestJS backend</td><td>All apps (single source of truth)</td></tr>
+<tr><td>2</td><td><strong>Admin Panel</strong></td><td>Next.js web</td><td>Restaurant owners / managers</td></tr>
+<tr><td>3</td><td><strong>Super-Admin Console</strong></td><td>Next.js web</td><td>GridPos platform operators</td></tr>
+<tr><td>4</td><td><strong>Customer Web App</strong></td><td>Next.js web</td><td>Diners (online ordering)</td></tr>
+<tr><td>5</td><td><strong>PosSystem</strong></td><td>React Native</td><td>Cashiers / front-of-house (in-store till)</td></tr>
+<tr><td>6</td><td><strong>AdminApp</strong></td><td>React Native</td><td>Owners / managers (mobile console)</td></tr>
+<tr><td>7</td><td><strong>EmployeeApp</strong></td><td>React Native</td><td>Staff (shifts, inventory, delivery driver)</td></tr>
+<tr><td>8</td><td><strong>customer-app</strong></td><td>React Native</td><td>Diners / in-store self-serve kiosk</td></tr>
+<tr><td>9</td><td><strong>TV Slideshow / Signage</strong></td><td>Python (desktop)</td><td>In-store TV menu boards</td></tr>
+<tr><td>10</td><td><strong>GridPos Marketing Site</strong></td><td>Static HTML</td><td>Prospects / lead capture (Grid Assist AI)</td></tr>
+<tr><td>11</td><td><strong>Tax Calculator</strong></td><td>Static HTML</td><td>Public AU pay/tax calculator</td></tr>
+</tbody></table></div>
+<p>The API further divides into: <code>modules/</code> (~65 back-office feature modules), <code>POS-modules/</code> (device/terminal API), <code>customer-modules/</code> (diner ordering API), <code>employee-app-modules/</code> (staff app API), and <code>super-admin-modules/</code> (SaaS control plane API).</p>
+</div></section>
+<section class="doc-section" id="core-commerce-store-backend"><div class="sec-inner">
+<h2 class="sec-title">Core Commerce &amp; Store Backend</h2>
+<p>The GridPos backend is a NestJS + Prisma monorepo. This section documents the core commerce and store modules under <code>apps/api/src/modules/</code> (admin/back-office API) and <code>apps/api/src/POS-modules/</code> (device-facing POS terminal API). Key Prisma enums that drive this domain: <code>OrderType</code> (DINE_IN, TAKEOUT, DELIVERY, PICKUP), <code>OrderStatus</code> (PENDING, CONFIRMED, PREPARING, READY, COMPLETED, CANCELLED), <code>PaymentMethod</code> (CASH, CREDIT_CARD, DEBIT_CARD, DIGITAL_WALLET, ONLINE), <code>PaymentStatus</code> (PENDING, COMPLETED, FAILED, REFUNDED), <code>ModifierType</code> (SIZE, TOPPING, SIDE, DRINK, SAUCE, EXTRA, REMOVAL), <code>VoucherType</code> (PERCENTAGE, FIXED_AMOUNT, FREE_ITEM), and <code>DiscountType</code> (PERCENTAGE, FIXED_AMOUNT, BUY_ONE_GET_ONE).</p>
+<h3>Order (admin) — <code>modules/order</code></h3>
+<ul>
+<li>Create orders (<code>POST /orders</code>) across order types dine-in, takeout, delivery, pickup with items, modifiers, discounts, tax and delivery fee.</li>
+<li>List/paginate orders with filtering and fetch a single order with full detail.</li>
+<li>Order statistics dashboard — revenue, counts, breakdowns.</li>
+<li>Pending orders queue and recent orders feed.</li>
+<li>Scheduled/future orders listing and detail.</li>
+<li>Payment listing and payment reconciliation across payment scopes.</li>
+<li>Refund a payment intent directly and list refunds.</li>
+<li>Update order, update status, cancel, delete.</li>
+<li>Full or partial refund of an order (amount optional for full refund) with generated refund numbers.</li>
+<li>Void order — reverses a completed/paid transaction.</li>
+<li>Tyro terminal refund status polling.</li>
+<li>Email invoice/receipt to customer.</li>
+<li>Inventory reservation lifecycle: reserve on create, consume on completion, release on cancel.</li>
+<li>Auto-generated per-restaurant order numbers and refund numbers.</li>
+<li>Real-time order events via WebSocket push to KDS/dashboards.</li>
+</ul>
+<h3>Order (POS terminal) — <code>POS-modules/orders</code></h3>
+<ul>
+<li>Create a complete order in one transactional call with idempotency-key deduplication.</li>
+<li>Offline order sync — replays queued offline orders, auto-creating offline customers.</li>
+<li>Live order counts by status, today's orders, and pending queue.</li>
+<li>Order stats and arbitrary date-range stats.</li>
+<li>Status transitions: generic status update, mark ready, mark complete, cancel.</li>
+<li>Order search by term.</li>
+<li>Modifier-type resolution and per-item modifier menu linkage during order build.</li>
+</ul>
+<h3>Cashier / Cash Management (admin) — <code>modules/cashier</code></h3>
+<ul>
+<li>Cashier day sessions listing and per-day detail.</li>
+<li>Cashier statistics and payouts listing across sessions.</li>
+<li>Auto-close open cashier days for end-of-day reconciliation.</li>
+</ul>
+<h3>Cashier / Till (POS terminal) — <code>POS-modules/cashier</code></h3>
+<ul>
+<li>Today's cashier day / open till with computed sales.</li>
+<li>Record cash payout/withdrawal and add money/float to drawer.</li>
+<li>Verify opening float and close the day with reconciliation.</li>
+<li>Cashier history and stats.</li>
+</ul>
+<h3>Category (admin) — <code>modules/category</code></h3>
+<ul>
+<li>CRUD for menu categories (+ unpaginated list).</li>
+<li>Drag-and-drop reordering.</li>
+<li>Per-category sales/usage stats.</li>
+<li>Assign/unassign categories to restaurants.</li>
+<li>Per-restaurant category settings override.</li>
+<li>Restaurant-scoped category list and availability schedule.</li>
+</ul>
+<h3>Category (POS terminal) — <code>POS-modules/categories</code></h3>
+<ul>
+<li>POS category browse/CRUD and by-restaurant.</li>
+<li>Category settings: list, detail, update, toggle active, toggle hidden.</li>
+</ul>
+<h3>Menu Item (admin) — <code>modules/menu-item</code></h3>
+<ul>
+<li>Chain-scoped menu item CRUD, unpaginated list, and reordering.</li>
+<li>Available-items filter respecting stock/availability.</li>
+<li>Assign/unassign items to restaurants and per-restaurant settings override.</li>
+<li>Inventory-item search for linking menu items to stock.</li>
+<li>Order-type-specific pricing lookup — different prices for dine-in vs delivery etc.</li>
+<li>Restaurant-scoped menu item views, per-restaurant item settings, and item stats summary.</li>
+</ul>
+<h3>Menu Item (POS terminal) — <code>POS-modules/menu-items</code></h3>
+<ul>
+<li>Browse items, by id, by category, by restaurant.</li>
+<li>Popular/special items feed and search.</li>
+<li>Menu stats overview and all-available listing.</li>
+<li>Toggle item availability.</li>
+<li>Menu-item settings: update, toggle stock, toggle pickup availability, toggle delivery availability.</li>
+</ul>
+<h3>Modifiers &amp; Variants — <code>modules/modifiers</code></h3>
+<ul>
+<li>Modifier group CRUD (e.g. size, toppings, sauces).</li>
+<li>Wizard-based creation and update for building modifier groups + options + rules in one call.</li>
+<li>Modifier option CRUD within a group.</li>
+<li>Link menu items to modifier groups and manage per-menu-item modifier options/pricing.</li>
+<li>Modifier sets (reusable bundles of groups) CRUD.</li>
+<li>Per-menu-item modifier assignment: list, assign group, remove group.</li>
+<li>POS modifier browse/CRUD, by-menu-item, by-restaurant, search, stats, active list.</li>
+</ul>
+<h3>Coupon / Vouchers (admin) — <code>modules/coupon</code></h3>
+<ul>
+<li>Coupon CRUD with discount types percentage/fixed/BOGO, min order amount and max discount cap.</li>
+<li>Active/current coupons feed.</li>
+<li>Validate a coupon code with rule validation (min order, usage limits, dates).</li>
+<li>Coupon usage records and analytics: order usage, customer usage, overview.</li>
+<li>Personalized/targeted coupon creation with customer search and push/email notification.</li>
+<li>AI-generated coupon approval workflow: pending queue, approve, reject.</li>
+</ul>
+<h3>Coupon (POS terminal) — <code>POS-modules/coupons</code></h3>
+<ul>
+<li>Active coupons, lookup by code, validate, and apply/remove at checkout.</li>
+<li>Full coupon management CRUD, toggle status, duplicate.</li>
+<li>Per-coupon stats, usage listing, and usage CSV export.</li>
+<li>Bulk activate/deactivate/delete coupons.</li>
+<li>Bulk code generation and analytics overview.</li>
+<li>Menu category/item pickers and customer search for building targeted coupons.</li>
+<li>Per-customer coupon listing and validate/apply code flows.</li>
+</ul>
+<h3>Upsell / Cross-sell — <code>modules/upsell</code></h3>
+<ul>
+<li>Generic (chain-wide) upsell rules CRUD.</li>
+<li>Category-level upsell rules: list, create, bulk-replace, update row, delete row.</li>
+<li>Item-level upsell rules with the same pattern.</li>
+<li>Contextual suggestion engine — recommends add-ons based on current cart items and restaurant.</li>
+</ul>
+<h3>Inventory — <code>modules/inventory</code></h3>
+<p>A large multi-domain inventory system split into sub-modules:</p>
+<ul>
+<li><strong>Inventory Items</strong>: CRUD, CSV template/export/import, bulk upload, draft approve/reject workflow, dashboard stats, by-chain/category/location stats, barcode lookup, menu-usage, waste-management, linked items, update history, quantity-by-location, transfer records, transferred-in/out.</li>
+<li><strong>Inventory Categories</strong>: CRUD, by-chain, draft approve/reject workflow, bulk create.</li>
+<li><strong>Inventory Locations</strong>: CRUD, by-chain/restaurant, main-warehouse listing, items/cost summary per location, activate/deactivate, link/unlink items to locations.</li>
+<li><strong>Inventory Batches</strong>: batch CRUD, multi-location batch creation, expiring-stock reports, quarantine, move-to-bin, transfer-location, per-item/per-location stock summary and history, pending/accepted/rejected inter-location transfers.</li>
+<li><strong>Inventory Movements</strong>: movement logging/CRUD, by-location/item/batch/user/type, summary reports, bulk create.</li>
+<li><strong>Inventory Adjustments</strong>: stock adjustment CRUD, by-location, approve/reject workflow, bulk adjustments.</li>
+<li><strong>Inventory Transfers</strong>: inter-location transfer lifecycle — create, approve, ship, receive, complete, cancel, pending queue, bulk approve, summary reports.</li>
+<li><strong>Suppliers</strong>: supplier CRUD, by-location, preferred-supplier toggle, approval, rating; Purchase Orders CRUD with per-item receiving; Supplier Contracts CRUD; supplier batches, can-supply/scope checks, available locations.</li>
+<li><strong>Inventory Deduction</strong>: automatic order-driven stock deduction — resolves restaurant's inventory location, expands menu item → ingredient/inventory item mappings, deducts across batches (FIFO), enforces negative-stock rules, logs ORDER-type movements; availability service for pre-order stock checks and per-order deduction summary.</li>
+</ul>
+<h3>Ingredient — <code>modules/ingredient</code></h3>
+<ul>
+<li>Ingredient CRUD with low-stock report.</li>
+<li>Menu-item recipe management: attach ingredients to a menu item with quantities, list, update quantity, remove — drives recipe-based stock deduction.</li>
+</ul>
+<h3>Customer (admin) — <code>modules/customer</code></h3>
+<ul>
+<li>Customer CRUD with phone verification.</li>
+<li>Segmented lists: stats, VIP customers, recent, top-spenders.</li>
+<li>Customer 360 views: orders, loyalty account, reviews, reservations, loyalty transactions.</li>
+<li>VIP status toggle, bulk actions, delete, and CSV export.</li>
+<li>Coupon views per customer: coupons, coupon usage, coupon stats.</li>
+</ul>
+<h3>Customer (POS terminal) — <code>POS-modules/customer</code> &amp; <code>customer-management</code></h3>
+<ul>
+<li>Order-flow customer handling: verify phone for order, create-for-order, update-for-order, get-or-create-offline.</li>
+<li>General customer create, phone verification, VIP toggle, and detail/orders/reviews views.</li>
+<li><strong>Customer Management</strong>: staff-facing customer directory with overview, orders, and order details.</li>
+<ul class="nested">
+<li>Loyalty operations: add points, redeem points, adjust tier manually.</li>
+<li>Available rewards and loyalty transaction history per customer.</li>
+<li>Generate customer coupons and list customer coupons.</li>
+<li>VIP status toggle, edit customer info, favorite-items computation, and order preview.</li>
+</ul>
+</ul>
+<h3>Loyalty (admin) — <code>modules/loyalty</code></h3>
+<ul>
+<li>Loyalty program setup and program settings.</li>
+<li>Tier configuration CRUD with activate/deactivate, duplicate, and per-tier menu-item and category benefit linking.</li>
+<li>Tier recalculation across accounts and accounts-by-tier listing.</li>
+<li>Loyalty accounts: list, by-customer, customer orders, tier progression, transactions.</li>
+<li>Manual point operations: create account, add points, redeem points.</li>
+<li>Loyalty promotions CRUD and program analytics.</li>
+<li><strong>Punch cards</strong>: CRUD, per-customer cards, card stats, and staff-driven redeem.</li>
+<li><strong>Loyalty cron</strong>: scheduled tier-downgrade checks per chain based on inactivity/spend thresholds.</li>
+</ul>
+<h3>Loyalty (POS terminal) — <code>POS-modules/loyalty</code></h3>
+<ul>
+<li>Scan loyalty card / lookup customer loyalty.</li>
+<li>Earn calculation: calculate points for an order and process/award loyalty on order completion.</li>
+<li>Redemption: redemption info, calculate points discount, validate redemption, redeem points, tier-based discount.</li>
+<li>Points balance lookup per customer.</li>
+<li>Tier progress computation and automatic tier-upgrade checks on earning.</li>
+<li>Punch card flows at POS: customer cards, redeem, and preview-redemptions for the current cart.</li>
+</ul>
+<h3>Referral — <code>modules/referral</code></h3>
+<ul>
+<li>Get my referral code and referral program info.</li>
+<li>Referral stats and my-referrals listing.</li>
+<li>My rewards earned from referrals and referral account balance.</li>
+<li>Referral code validation used during signup/checkout.</li>
+</ul>
+<h3>Reviews — <code>modules/reviews</code></h3>
+<ul>
+<li>Order review CRUD, lookup by order, flag review, and staff moderation.</li>
+<li>Review replies CRUD for business responses.</li>
+<li>Compliments and issues CRUD — structured positive/negative feedback tags.</li>
+<li>Review analytics and review settings CRUD.</li>
+<li><strong>Google reviews</strong>: create Google review requests, track email opens, list Google reviews, match Google reviews to orders.</li>
+<li><strong>Google Business integration</strong>: OAuth connect, status, disconnect, list accounts/locations, link restaurant to a GBP location, sync reviews, reply to Google reviews; scheduled Google review sync.</li>
+<li><strong>Scheduled review reminders</strong>: schedule reminders after orders, find due reminders, send email/SMS reminders, reschedule on settings change, cancel pending, track sent/failed.</li>
+<li><strong>Public review portal</strong>: token validation, order lookup by token, public review submission with click tracking.</li>
+</ul>
+<h3>Restaurant — <code>modules/restaurant</code></h3>
+<ul>
+<li>Restaurant CRUD with per-restaurant stats.</li>
+<li>Menu views per restaurant: menu categories, menu items, with reorder for both.</li>
+<li>Menu sync and copy: sync menu, sync categories, list restaurants available for menu copy, copy menu from another restaurant.</li>
+<li>Assign a manager to a restaurant.</li>
+<li>Special hours / holiday hours CRUD.</li>
+</ul>
+<h3>Restaurant Chain — <code>modules/restaurant-chain</code></h3>
+<ul>
+<li>Chain CRUD, per-chain stats, restaurants list, and access-code provisioning.</li>
+<li>Chain-level menu management: menu categories, menu items, modifier groups/sets/modifiers, and modifier wizard.</li>
+<li>Payment settings and Tyro integration: payment settings, Tyro status, Tyro locations, assign a Tyro location to a restaurant.</li>
+<li>Inventory settings get/update at chain level.</li>
+<li>Subscription get/update per chain.</li>
+<li>Menu CSV tooling: template, export, import for menu items and modifiers.</li>
+<li><strong>AI menu import</strong>: extract menu items from source and AI-create menu items.</li>
+<li>POS chain endpoints: chain list/detail, restaurants under a chain, all-restaurants / single-restaurant lookups for terminal setup.</li>
+</ul>
+<h3>Media — <code>modules/media</code></h3>
+<ul>
+<li>File upload to configurable storage backends (AWS S3, Google Cloud Storage, MinIO).</li>
+<li>Delete by storage key and delete by URL.</li>
+</ul>
+<h3>Store Settings (POS terminal) — <code>POS-modules/store-settings</code></h3>
+<ul>
+<li>Per-restaurant store settings get/update.</li>
+<li>Operating hours/timings: get all, replace all, update a single day.</li>
+<li>Special/holiday hours CRUD scoped to a restaurant.</li>
+</ul>
+<h3>Tyro Payments &amp; Bar Tabs (POS terminal) — <code>POS-modules/tyro</code></h3>
+<ul>
+<li>Terminal status check.</li>
+<li>Charge a card via Tyro terminal and refund.</li>
+<li><strong>Bar tabs</strong>: list open, list all, detail, open a tab, close a tab, void a tab (with tab-ownership enforcement).</li>
+<li><code>tyro-payment.service</code> handles config resolution and authenticated Tyro API calls for charge/refund/open-tab/close-tab/void-tab.</li>
+</ul>
+<h3>POS Diagnostics &amp; Device Ops — <code>POS-modules/diagnostics</code>, <code>activity-logs</code>, <code>app-builds</code>, <code>guards</code></h3>
+<ul>
+<li><strong>Diagnostics</strong>: device heartbeat recording and a WebSocket command gateway for remote device registration and pushing commands to terminals with acknowledgements.</li>
+<li><strong>Activity logs</strong>: batch event ingestion from terminals, an interceptor that auto-captures POS activity, bulk <code>writeEvents</code>, and a scheduled cleanup job for old logs.</li>
+<li><strong>App builds / OTA updates</strong>: list builds, get latest, check-for-update against a device version, publish a new build.</li>
+<li><strong>Guards</strong>: POS device/terminal authentication guard protecting POS-scoped routes.</li>
+</ul>
+<h3>Key Prisma Data Models Touched</h3>
+<p><code>RestaurantChain</code>, <code>Restaurant</code>, <code>Table</code>, <code>Customer</code>, <code>LoyaltyAccount</code>, <code>MenuCategory</code>, <code>MenuItem</code>, <code>Modifier</code>, <code>MenuItemModifier</code>, <code>ModifierSet</code>, <code>ModifierGroup</code>, <code>ModifierOption</code>, <code>Ingredient</code>, <code>MenuItemIngredient</code>, <code>Order</code>, <code>OrderItem</code>, <code>OrderItemModifier</code>, <code>Payment</code>, <code>CustomerVoucher</code>, <code>Review</code>, <code>DeliveryOrder</code>, <code>InventoryLocation/Category/Item/Batch</code>, <code>Supplier</code>, <code>SupplierItem</code>, <code>PurchaseOrder(Item)</code>, <code>SupplierContract</code>, <code>InventoryMovement/Adjustment/Transfer(Item)</code>.</p>
+</div></section>
+<section class="doc-section" id="ai-marketing-customer-engagement-backend"><div class="sec-inner">
+<h2 class="sec-title">AI, Marketing &amp; Customer Engagement Backend</h2>
+<p>The GridPos backend exposes a large suite of AI, voice-ordering, marketing, communications, CMS, and customer-facing ordering APIs, split between operator/admin modules (<code>apps/api/src/modules/</code>) and the customer-facing ordering API (<code>apps/api/src/customer-modules/</code>).</p>
+<h3>AI Voice Agent (<code>modules/ai-agent</code>)</h3>
+<p>Manages ElevenLabs Conversational AI agents that answer restaurant phone calls and take orders. Scoped per restaurant chain; webhook tools give the voice agent live access to menu, orders, coupons, loyalty, and customers.</p>
+<p><strong>Agent lifecycle &amp; configuration</strong></p>
+<ul>
+<li>Create / fetch / update / delete an AI voice agent per restaurant.</li>
+<li>Run a test conversation against the configured agent.</li>
+<li>Sync a knowledge base (menu/FAQ) into the ElevenLabs agent.</li>
+<li>Call analytics over a date range (call counts, sentiment, outcomes).</li>
+<li>Paginated call logs and per-call recording URLs.</li>
+<li>Diagnose an agent's tool wiring against ElevenLabs.</li>
+<li>Toggle/query the "end call" system tool.</li>
+<li>Manage the shared/global reusable ElevenLabs webhook tools (create, inspect usage, delete unused).</li>
+<li>Chain-level agent management: list available ElevenLabs agents to link, create/list agents for a chain, call-logs, analytics.</li>
+</ul>
+<p><strong>Voice agent webhook tools</strong> — capabilities the agent can invoke mid-call:</p>
+<ul>
+<li>Get menu items (optionally by category) and full item details.</li>
+<li>Check item availability with alternatives/warnings when out of stock.</li>
+<li>Get active coupons; apply a coupon to an order with discount calculation.</li>
+<li>Get loyalty status by phone (account, rewards, tier benefits, enrollment offer).</li>
+<li>Find-or-create / check / create a customer by phone number and name.</li>
+<li>Create an order (delivery/pickup, table, notes), add items with modifiers, modify/remove item, get order-item details.</li>
+<li>Calculate order totals and complete/place the order.</li>
+<li>Get order status / track order by phone or order number.</li>
+</ul>
+<p><strong>ElevenLabs webhook events</strong> — <code>conversation_started</code> (creates AICallLog), <code>conversation_ended</code> (records duration, transcript, summary, sentiment; increments totalCalls), <code>agent_error</code> (marks agent ERROR, tracks error count).</p>
+<p><strong>ElevenLabs monitoring</strong> — generation history, usage analytics (hour/day/week/month), subscription/user info, available models &amp; voices, analytics overview (24h/7d/30d/90d), project snapshot.</p>
+<p><strong>AI Agent V2 tool API</strong> — a cleaner REST tool surface for the agent runtime: menu categories/items/complete/modifiers/upsell-suggestions/search, send menu link via SMS; order create/add-item/apply-coupon/complete/clear-items/summary; coupons available/validate; customer find/create/orders/loyalty; restaurant routing (by chain, open restaurants, nearby, distance, is-open).</p>
+<h3>AI Agent Questions / FAQ Testing (<code>modules/ai-agent-questions</code>)</h3>
+<ul>
+<li><strong>question-seed</strong> — seeds a starter question bank per chain from menu context and API endpoints, mapping category and difficulty (SIMPLE/MODERATE/COMPLEX).</li>
+<li><strong>question-extract</strong> — extracts real customer questions from recent call transcripts, dedupes, auto-generates answers, categorizes, tags meal period.</li>
+<li><strong>question-test</strong> — tests single/all questions via simulated multi-turn conversations against the live agent, auto-generating replies, scoring, reporting tools used.</li>
+<li><strong>question-cron</strong> — weekly extraction (Mon 3AM) and agent testing (Mon 4AM), plus per-chain question-volume spike detection.</li>
+</ul>
+<h3>AI Admin Chatbot (Voice/Text POS Assistant) (<code>modules/ai-admin-chatbot</code>)</h3>
+<ul>
+<li>Access-code-gated OpenAI (GPT-4o-mini) function-calling assistant for quick POS operations.</li>
+<li>Authenticate with an access code; chat with function-calling tools; model calls tools then summarizes.</li>
+<li>Tools: <code>update_menu_item_price</code>, <code>toggle_menu_item_availability</code>, <code>update_inventory_quantity</code>, <code>get_sales_report</code>, <code>get_top_selling_items</code>.</li>
+</ul>
+<h3>AI Chatbot V2 (Claude-Powered Operations Agent) (<code>modules/ai-chatbot-v2</code>)</h3>
+<p>A persistent-conversation admin assistant on Anthropic Claude (default <code>claude-opus-4-7</code>) with an agentic tool-use loop over the full POS domain.</p>
+<ul>
+<li>Create/list/fetch conversations with history; send message runs a multi-round tool-use loop and persists messages.</li>
+<li>Category tools: list/create/update category.</li>
+<li>Menu-item tools: list/get/create/update menu item.</li>
+<li>Modifier tools: list/create/update modifier group; create/update modifier option.</li>
+<li>Inventory read tools: list items, low-stock items, categories, suppliers, locations.</li>
+<li>Inventory write tools: create item, category, location, supplier.</li>
+<li>Reports tool: generate report (sales, staff hours, item performance, refunds, deliveries; period or custom range).</li>
+<li>Shift/roster tools: list shifts/tasks/positions/breaks, create shift, create shifts bulk.</li>
+<li>User tools: list/create/update user.</li>
+</ul>
+<h3>Tenant AI Agent (Chain-Facing Voice Agent Management) (<code>modules/tenant-ai-agent</code>)</h3>
+<ul>
+<li>Available agent config templates; manage the tenant agent (creates ElevenLabs agent, wires tools); re-sync tools.</li>
+<li>Usage stats over N days; AI-generated conversation analysis + saved history.</li>
+<li>Call history (cursor paginated), call details, downloadable call audio.</li>
+<li>Voice-minute quota status/check/breakdown/manual sync; over-quota guard; background usage sync.</li>
+</ul>
+<h3>AI Usage &amp; Quota (<code>modules/ai-usage</code>)</h3>
+<ul>
+<li>Quota overview widget (usage vs limit); usage breakdown by feature.</li>
+<li>Historical usage with trend, average daily usage, projected usage.</li>
+<li>Quota threshold alerts with suggested actions; active quota add-ons.</li>
+</ul>
+<h3>OpenAI Feature Suite (<code>modules/open-ai</code>)</h3>
+<p>GPT-4o-mini features (each with rule-based fallback and AI-operation cost tracking):</p>
+<ul>
+<li><strong>Core</strong> — AI status, generate menu-item descriptions, record accept/reject of a suggestion.</li>
+<li><strong>Recommendations</strong> — personalized menu recommendations from customer/menu/loyalty context with a confidence level.</li>
+<li><strong>Shift prediction</strong> — AI staffing/demand prediction from history, with daily predictions, insights, apply/preview.</li>
+<li><strong>Smart coupon</strong> — AI-generated targeted coupon from cart + customer context, with preview and abandoned-cart eligibility.</li>
+<li><strong>Review sentiment</strong> — analyze sentiment of a review / batch, latest-analysis lookup.</li>
+<li><strong>Inventory forecast</strong> — forecast inventory needs from movement history with insights, apply/preview.</li>
+<li><strong>Menu engineering</strong> — classify items (stars/plowhorses/puzzles/dogs) from sales data with AI recommendations, quota-aware.</li>
+</ul>
+<h3>Twilio Voice Bridge (<code>modules/twilio-voice</code>)</h3>
+<ul>
+<li>Bridges inbound Twilio phone calls to the tenant's ElevenLabs voice agent: signature-guarded webhook resolves tenant agent by called number, registers the call with ElevenLabs, returns TwiML to connect caller to the AI agent; spoken error fallback; logs call events.</li>
+</ul>
+<h3>SMS Marketing (<code>modules/marketing/sms</code>)</h3>
+<p>Full Twilio SMS marketing platform:</p>
+<ul>
+<li>Campaigns: create/list/get/update/delete, duplicate, send, preview, schedule, cancel, bulk-send, bulk-delete.</li>
+<li>Campaign audience: preview count, list/add campaign customers (by phone), select/remove.</li>
+<li>Templates: CRUD, toggle-active, set-default.</li>
+<li>Customer segmentation: segments, search, by-phone. Target types: ALL/TOP/VIP/INACTIVE/NEW/DORMANT/FREQUENT/OCCASIONAL, PICKUP/DELIVERY/DINE_IN only, LOYALTY_BASE and LOYALTY_TIER_1–5, SPECIFIC_CUSTOMERS; criteria include min spent and days since last order.</li>
+<li>Vouchers attachable to campaigns; analytics dashboard, per-campaign analytics, delivery logs, CSV export.</li>
+<li>Batched sending with delay, test SMS, Twilio delivery-status webhook, provider settings; also powers OTP SMS.</li>
+</ul>
+<h3>Cart Abandonment (Operator View) (<code>modules/cart-abandonment</code>)</h3>
+<ul>
+<li>List abandonments (filtered), details, recovery stats; manual and bulk send-recovery-email.</li>
+</ul>
+<h3>Cart Abandonment Settings (<code>modules/cart-abandonment-settings</code>)</h3>
+<ul>
+<li>Get/upsert/reset per-chain recovery settings; recovery statistics.</li>
+<li>Configurable: email enabled + template + delay, SMS enabled + template + delay, max recovery attempts, token expiry days, auto-send toggle, optional discount incentive (include discount, percentage, code).</li>
+</ul>
+<h3>Email Platform (<code>modules/email</code>)</h3>
+<p>Transactional email (Resend) + marketing campaign/template builder:</p>
+<ul>
+<li>Transactional: sendMail, welcome, OTP verification, password-reset OTP, user-credentials, notification, contract welcome (with onboarding PDF attachments), bulk send with merge-tag replacement.</li>
+<li>Email records: create/send, list, delete, resend.</li>
+<li>Campaigns (v1): create draft, list, get, stats, update, delete, send, pause, resume; per-recipient HTML personalization with throttling.</li>
+<li>Templates: CRUD + duplicate.</li>
+<li>Order-invoice listener emails invoices on order events.</li>
+</ul>
+<h3>Push Notifications (<code>modules/push-notification</code>)</h3>
+<p>Firebase Cloud Messaging with device registry and schedulers:</p>
+<ul>
+<li>Device tokens: register, unregister, list devices, delete, stats.</li>
+<li>Push service: sendPush/multicast/toUser/toMultipleUsers; events for shift assigned/cancelled/updated/published, task assigned, break started/exceeded.</li>
+<li>Scheduler crons: shift reminders (5 min), attendance reminders, clock-out reminders, break-ending/exceeded checks; async delivery queue.</li>
+</ul>
+<h3>Alerts &amp; Notifications (<code>modules/alerts-notification</code>)</h3>
+<p>Operational alerting engine (low-stock, expiry, etc.):</p>
+<ul>
+<li>Alerts: CRUD, toggle, active-logs, stats, filtered logs, resolve log, test alert.</li>
+<li>Alert cron control: status, trigger low-stock, trigger expiry, pause, resume.</li>
+<li>Notifications: logs, stats, send-manual; notification templates CRUD + toggle.</li>
+<li>User notification preferences: get/update/bulk-update/delete/reset per event type.</li>
+<li>Email and SMS delivery processor queues.</li>
+</ul>
+<h3>Admin Notifications (In-App Feed) (<code>modules/admin-notifications</code>)</h3>
+<ul>
+<li>Real-time in-app admin feed: list, unread count, mark read, mark all read, cleanup.</li>
+<li>Event-driven notifications for: order created; clock-in/out; break start/end; task started/completed/skipped, photo uploaded, comment added; leave requested/approved/rejected/commented; support ticket created/assigned/status-changed/new-message/resolved; cashier opening variance.</li>
+</ul>
+<h3>CMS / Page Builder (<code>modules/cms</code>)</h3>
+<p>Full drag-and-drop website/page builder:</p>
+<ul>
+<li>Templates: layouts and themes catalog.</li>
+<li>Pages: create/list/get/by-slug/update/delete/duplicate/publish, set layout-theme.</li>
+<li>Sections: CRUD, reorder, featured items, featured categories.</li>
+<li>Components: CRUD, reorder.</li>
+<li>Featured items and featured categories: add/update/remove/reorder.</li>
+<li>Home builder: get, initialize, update section.</li>
+</ul>
+<h3>Walkthrough / Onboarding Tours (<code>modules/walkthrough</code>)</h3>
+<ul>
+<li>Per-user guided walkthrough progress: all flows, single flow, update progress, dismiss, reset.</li>
+</ul>
+<h3>Customer Display (<code>modules/customer-display</code>)</h3>
+<ul>
+<li>Customer-facing checkout/second-screen slideshow: get slideshow (resolves live menu-item prices into slides), update config.</li>
+</ul>
+<h3>TV Slideshow / Digital Signage (<code>modules/tv-slideshow</code>)</h3>
+<ul>
+<li>Screens CRUD; device access-token issuance/revocation; device auth + per-screen slideshow fetch.</li>
+<li>Slideshow content: get, update, add/update/delete items, reorder.</li>
+</ul>
+</div></section>
+<section class="doc-section" id="customer-facing-ordering-api"><div class="sec-inner">
+<h2 class="sec-title">Customer-Facing Ordering API (<code>customer-modules</code>)</h2>
+<h3>Customer Auth</h3>
+<ul>
+<li>Passwordless phone-OTP login (send-otp / verify-otp → JWT), refresh-token, logout.</li>
+<li>Profile/session: profile, verify-token, me; complete-registration after OTP.</li>
+<li>Customer-auth and chain-validation guards.</li>
+</ul>
+<h3>Mobile Ordering</h3>
+<ul>
+<li>Auth: phone login, register, me.</li>
+<li>Menu: restaurants, menu by restaurant, item detail, modifiers.</li>
+<li>Orders: create, list, get.</li>
+</ul>
+<h3>Customer Menu</h3>
+<ul>
+<li>Restaurant list and full menu; item detail + modifiers.</li>
+<li>Discovery: categories, search, category items, popular, specials, availability.</li>
+<li>Upsell suggestions.</li>
+<li>Ordering: quote a cart (price), place order, schedule order for later; health.</li>
+</ul>
+<h3>Customer Cart &amp; Recovery</h3>
+<ul>
+<li>Cart: get, add/update/remove items, sync, set order-type, clear, mark converted, merge guest cart into account (session-id header for guests).</li>
+<li>Abandonment tracking: hourly cron marks abandoned carts; daily 3AM expiry; analytics.</li>
+<li>Recovery email/SMS: schedule, send, token generation/validation, click tracking, mark restored/recovered, due-email processing, manual send.</li>
+<li>Recovery scheduler: per-minute due-email processing; daily cleanup.</li>
+<li>Recovery endpoints: validate token, restore cart, track click.</li>
+</ul>
+<h3>Customer Coupons</h3>
+<ul>
+<li>List, validate, apply, my-usage, by-code.</li>
+</ul>
+<h3>Customer Loyalty &amp; Wallet</h3>
+<ul>
+<li>Program/account/calculate-points.</li>
+<li>Rewards: list, apply-discount, redeem, transactions, tier-benefits.</li>
+<li>Punch cards: list, preview-redemptions.</li>
+<li>Digital wallet: status, Apple Wallet pass, Google Wallet save URL.</li>
+<li>Apple Wallet web service (PassKit): device register/unregister, list updatable passes, latest pass, log; APNs push updates.</li>
+</ul>
+<h3>Customer Profile</h3>
+<ul>
+<li>Profile get/update, preferences, stats, favorites, visited restaurants, health.</li>
+<li>Orders: history, detail, reorder items.</li>
+<li>Loyalty views: overview, transactions, rewards history, next-tier, expiring points, tier progress, tier benefits.</li>
+<li>Email verification: send-verification-otp, verify-otp; reminder scheduler.</li>
+</ul>
+<h3>Customer Payments</h3>
+<ul>
+<li>Tyro Connect pay-request; payment config; Stripe create-intent; status; cancel; webhook. Provider abstraction (Stripe + Tyro Connect Pay).</li>
+</ul>
+<h3>Customer CMS (Public Pages)</h3>
+<ul>
+<li>Published page by slug, list, preview, section, search, landing-page.</li>
+</ul>
+<h3>Customer Landing</h3>
+<ul>
+<li>Store locations and footer content per chain.</li>
+</ul>
+<h3>Restaurant Chains (Public)</h3>
+<ul>
+<li>List, by-slug, by-domain — chain resolution for white-label storefronts (slug/custom-domain based).</li>
+</ul>
+</div></section>
+<section class="doc-section" id="workforce-delivery-billing-integrations-backend"><div class="sec-inner">
+<h2 class="sec-title">Workforce, Delivery, Billing &amp; Integrations Backend</h2>
+<p>HR/Workforce, Delivery, Reporting, Billing/Subscription, and Integrations modules (NestJS + Prisma, multi-tenant by <code>chainId</code>/<code>restaurantId</code>). Access is gated by JWT auth plus feature/module guards, subscription status (<code>ACTIVE</code>/<code>TRIAL</code>), and role guards.</p>
+<h3>1. Australian Payroll (<code>payroll-au</code>)</h3>
+<p>ATO-compliant Australian payroll engine for 2024-25 (11.5% super, 2% Medicare levy).</p>
+<ul>
+<li><strong>Tax engine</strong>: progressive income tax (0/19/32.5/37/45%), Low Income Tax Offset (max $700), Medicare Levy with low-income thresholds, HELP/HECS across 19 brackets (1-10%), Superannuation Guarantee (11.5%) with eligibility, FY boundary resolution, YTD totals aggregation.</li>
+<li><strong>Tax declarations (TFN)</strong>: create/fetch/update employee TFN/tax declaration (residency, threshold claim, HELP status).</li>
+<li><strong>Payroll runs</strong> (DRAFT → APPROVED → PAID → FINALIZED/immutable): create run (auto-fetches active employees, calculates all statutory amounts, generates payslips), list with filters, detail, change status, approve, finalize, employee shift-hours summary.</li>
+<li><strong>Payslips</strong>: list all (admin), per-employee, my-payslips (self-service), generate ad-hoc, calculate-preview, download PDF, email to employee, detail.</li>
+<li><strong>Tax calculator</strong>: calculate tax for a scenario/employee or the current user.</li>
+<li><strong>Configurations</strong>: tax/Medicare/super config per financial year.</li>
+<li><strong>Reports</strong>: restaurant/chain payroll summary, employee YTD (PAYG-style), my-YTD.</li>
+<li><strong>Settings &amp; attendance</strong>: chain payroll settings; shift attendance adjustment affecting pay.</li>
+<li>Models: TaxConfiguration, MedicareLevyConfiguration, SuperConfiguration, EmployeeTaxDeclaration, PayrollRun, PayrollItem, PayrollTaxCalculation, PayrollSuperCalculation, Payslip. (STP/ATO + super-fund submission are future enhancements.)</li>
+</ul>
+<h3>2. Roster &amp; Workforce Scheduling (<code>roster</code>)</h3>
+<p>A large workforce-management suite:</p>
+<ul>
+<li><strong>Shifts</strong>: CRUD, single/multi/bulk create, assign/unassign, bulk-assign, publish, create-from-template, scheduling summary, weekly schedule, timesheets, status updates, has-started checks, attendance time-update; threaded comments; task reports with stats; edit-requests, cancellation-requests, release-requests (approve/reject); open shifts and shift claims.</li>
+<li><strong>Attendance</strong>: clock-in/out, break start/end, lunch start/end, quick-clock, manual entry, bulk update, reports, current/summary/today/week, background auto-checker for missed clock-ins/outs.</li>
+<li><strong>Breaks</strong>: CRUD; assign to shifts and templates.</li>
+<li><strong>Departments</strong>: CRUD, per-restaurant, toggle status, positions.</li>
+<li><strong>Positions &amp; Employee Positions</strong>: CRUD positions, per-department, toggle, employees/shifts; position pay-rates CRUD (base + penalty by type); employee-position assign/end/set-primary/list.</li>
+<li><strong>Employee Availability</strong>: CRUD, weekly set/get, bulk-create, conflict checking, find-available employees, my availability, restaurant summary.</li>
+<li><strong>Employment Contracts</strong>: CRUD, by-user, active lookup; contract pay-rates CRUD; standard-per-contract-hours lookup.</li>
+<li><strong>Shift Templates</strong>: CRUD, per-restaurant/position, toggle, duplicate, bulk-create, week-schedule builder.</li>
+<li><strong>Shift Tasks</strong>: CRUD, assign to shifts (single/bulk), assignment updates, completion summary, categories/priorities/statuses, my-tasks, duplicate, toggle-active, start/complete/skip lifecycle.</li>
+<li><strong>Schedule Versions</strong>: draft-and-publish — create/update/delete, current version, submit→approve→reject→publish→archive, duplicate, summary, compare, validate.</li>
+<li><strong>Schedule Alerts</strong>: auto-generate per restaurant/version, manual create, bulk-resolve, list/summary/trend, resolve/dismiss/delete.</li>
+<li><strong>Shift Cost (award interpretation)</strong>: calculate cost (single/bulk) with casual loading (25%), Sat/Sun penalty multipliers, daily overtime, weekly-hours thresholds; store/recalc actual cost; restaurant cost summary; auto-recalc on shift changes.</li>
+<li><strong>Roster Payroll</strong>: employee weekly pay, period calc, payslip generation, restaurant summary, my-payroll current/history, employees pay list, cost analysis, bulk-calculate, employee YTD, report export; award interpretation (penalty/casual/overtime).</li>
+<li><strong>Forecasting</strong>: sales forecasts (create/bulk/auto from history), labour forecasts (create/auto), schedule optimization runs with AI/algorithmic suggestions, apply/reject suggestions, what-if simulation.</li>
+<li><strong>Labour Budget</strong>: CRUD, active budget, summary, staffing-grid.</li>
+<li><strong>Labour Metrics</strong>: live metrics, dashboard, historical, comparison, snapshot capture (manual + scheduler).</li>
+<li><strong>Time-Off Requests</strong>: CRUD, review workflow, bulk-create, balance, calendar, conflict-check, report, my-current, pending queue, restaurant summary.</li>
+<li><strong>Visa Compliance</strong>: CRUD visa restrictions per user (e.g. student-visa hour caps), active restrictions, per-restaurant/chain listings, compliance check per user, bulk check, expiring-visa report.</li>
+</ul>
+<h3>3. Leave Management (<code>leave-policy</code>, <code>leave-request</code>)</h3>
+<ul>
+<li><strong>Leave Policies</strong>: CRUD, requirements lookup, search employees, user's policies, policy's employees, chain policies, assign to employees, initialize chain-wide balances, patch.</li>
+<li><strong>Leave Requests</strong>: CRUD, stats, pending queue, user balances, conflicting-shift detection, available employees for a conflict, reassign a conflicting shift, status workflow (update/approve/reject/adjust-dates/cancel), comments, medical-document request/upload, balance adjustment, media upload; WebSocket real-time updates.</li>
+</ul>
+<h3>4. Employee App Modules (<code>employee-app-modules</code>)</h3>
+<p>Mobile-app-facing staff endpoints (EmployeeAuthGuard):</p>
+<ul>
+<li><strong>Employee Auth</strong>: login, login-access-code (6-digit POS code for kiosk/device provisioning), forgot/verify-reset-otp/reset password, refresh, logout, me, update-profile, change-password, permissions, enabled-modules (module gating), verify-token, health.</li>
+<li><strong>Employee Leave</strong>: dashboard, balances (current + by year), draft save/update/delete/get, stepped application wizard (available types → date validation → reason validation → review summary), requests CRUD, cancel, withdraw-cancellation, comments, document upload, calendar; manager approvals (pending, approve, reject, approve-cancellation, team overview, bulk-action); admin policies/adjustments/analytics/report; working-days calculator.</li>
+<li><strong>Employee Shift Schedule</strong>: shifts list, timesheet, recalculate-hours, calendar; GPS clock-in/out with location validation; standard clock-in/out; break start/end; task updates, task-photo upload, photos-required; shift stats/timeline/comments; end-shift details; edit-requests, confirm-hours; cancellation-requests, release-requests; open shifts available, claim, my claims, withdraw claim.</li>
+<li><strong>Employee Device</strong>: admin management of provisioned staff devices — list, stats, get, disconnect, toggle active.</li>
+</ul>
+<h3>5. Delivery Agent System (<code>delivery-agent</code>)</h3>
+<p>In-house delivery gated per-restaurant by <code>ownDeliverySystemEnabled</code>:</p>
+<ul>
+<li><strong>Admin dispatch</strong>: list agents with on-duty state + active count, assignable orders, assign <code>{agentId, orderIds[]}</code> (creates a batch, assigns in sequence, generates public tracking token per order, emits socket events, fires customer SMS/email), unassign (pre-transit), single agent live view.</li>
+<li><strong>POS dispatch</strong>: same surface on the POS terminal.</li>
+<li><strong>Agent app</strong> (DELIVERY_AGENT type): my-orders (sorted by sequence), history, batches, batch detail, order detail, advance status (PICKED_UP/IN_TRANSIT/DELIVERED), on/off duty, GPS ping (append-only location trail).</li>
+<li><strong>Public tracking</strong>: no-auth payload by token for the customer tracking page.</li>
+<li><strong>Realtime</strong>: socket namespace with <code>delivery:assigned/unassigned/statusChanged/agentLocation</code> events, public <code>tracking:{token}</code> and role-checked <code>agent:{agentId}</code> rooms; customer assignment notification via SMS + email with a track link.</li>
+</ul>
+<h3>6. Third-Party Delivery Integration (<code>delivery-integration</code>)</h3>
+<p>Aggregates external on-demand providers (DoorDash Drive, Uber Direct):</p>
+<ul>
+<li><strong>Config</strong>: CRUD provider integrations per chain, find by provider, toggle active.</li>
+<li><strong>DoorDash</strong>: credentials test, quote, accept quote, create delivery, status, cancel, update, inbound webhook (JWT-signed Drive API client).</li>
+<li><strong>Uber Direct</strong>: test, quote, create delivery, status, cancel, update, inbound webhook (OAuth API client).</li>
+</ul>
+<h3>7. Reporting (<code>reports</code>)</h3>
+<ul>
+<li><strong>AI analytics</strong>: AI-generated report insights with history.</li>
+<li><strong>Sales reports</strong>: by-item, by-hour, by-order-type, by-store, trends, summary, by-category.</li>
+<li><strong>Operational</strong>: staff/shifts, refunds, reviews, payments, item performance, labor-vs-inventory-cost.</li>
+<li><strong>Delivery</strong>: summary, by-area, by-driver, heatmap, performance.</li>
+<li><strong>Exports</strong>: CSV, Excel, PDF.</li>
+<li><strong>Config/scheduling/history</strong>: saved report configs, scheduled reports, run history, dashboard summary, period comparison, types/formats metadata.</li>
+</ul>
+<h3>8. Subscription &amp; Add-Ons (<code>subscription</code>)</h3>
+<ul>
+<li>Current chain subscription; available add-ons; purchase add-on (Stripe: free→grant, recurring→subscription item, one-time/custom→off-session PaymentIntent); cancel add-on; enabled-modules for the chain.</li>
+</ul>
+<h3>9. Stripe Billing (<code>billing</code>)</h3>
+<p>End-to-end Stripe subscription billing (GridPos→chain only; in-store payments use Tyro):</p>
+<ul>
+<li>Stripe Checkout session; Customer Portal; change plan (upgrade/downgrade with proration, Checkout fallback if never paid); sync plans to Stripe products+prices.</li>
+<li>Signature-verified webhook handling checkout completed / invoice paid / payment failed / subscription updated / deleted → syncs subscription status (PENDING/ACTIVE/PAST_DUE/CANCELLED).</li>
+<li>Daily cron emailing "subscription ending soon" reminders at 7/3/1 days left (deduped).</li>
+</ul>
+<h3>10. Quota &amp; Communication Limits (<code>quota</code>)</h3>
+<ul>
+<li>Email + SMS quota status/usage/active-addons; analytics (per-chain + cross-chain super-admin); override limits.</li>
+<li>Quota-check service (checkQuota, canPerformOperation, upgrade options), total-quota calculation including add-ons, usage tracking with reset-date; supports unlimited marker.</li>
+</ul>
+<h3>11. Rate Limiting (<code>rate-limit</code>)</h3>
+<ul>
+<li>Redis-backed sliding-window limiter (default 1000 req/hr, boosted 10000, -1 = unlimited); per-chain/per-key; <code>@SkipRateLimit()</code> exemption; global guard.</li>
+</ul>
+<h3>12. Feature Usage Tracking (<code>feature-usage-tracking</code>)</h3>
+<ul>
+<li>Fire-and-forget non-blocking event logging; daily 01:00 UTC rollup into per-chain/per-feature daily counts (orders/emails/AI/SMS/events) with pruning; enumerated trackable features.</li>
+</ul>
+<h3>13. Public Plans &amp; Signup Validation</h3>
+<ul>
+<li><strong>Public Plans</strong> (no auth): list public plans, plan detail, plan add-ons (for marketing/signup site).</li>
+<li><strong>Public Signup Validation</strong> (no auth): validate promo code, validate referral code, referral program info.</li>
+</ul>
+<h3>14. Xero Accounting Integration (<code>xero</code>)</h3>
+<p>OAuth-based Xero Payroll sync:</p>
+<ul>
+<li>Auth: OAuth URL, callback, disconnect, status.</li>
+<li>Sync config: get/update.</li>
+<li>Employee mapping: mappings, Xero employees, unmapped, sync one/all, link/unlink, import one/bulk.</li>
+<li>Sync workflow: preview, trigger, approve, pending list, delete pending, history, push employee timesheet.</li>
+<li>Pay runs &amp; payslips: earnings rates, fetch pay runs, list/detail, import payslips (one/all), payslips per user.</li>
+<li>Services: xero-auth, xero-employee, xero-payrun, xero-timesheet, xero-scheduler (background sync).</li>
+</ul>
+<h3>15. Tyro nPay Payments (<code>tyro-npay</code>)</h3>
+<ul>
+<li>HMAC-verified inbound webhook for Tyro Connect (nPay) online card payments (handler currently a logging stub; order creation happens via synchronous server-side verification at checkout — webhook reconcile planned).</li>
+<li>Customer side: OAuth token caching (~12h), create-pay-request, server-side verify (SUCCESS + amount match), per-restaurant <code>tyroLocationId</code>; provider toggled per chain (STRIPE/TYRO).</li>
+</ul>
+<h3>16. Database Backup &amp; Restore (<code>backup</code>)</h3>
+<ul>
+<li>Create (optionally compressed) DB backup → object storage; list (date filters), restore, delete, download, restore-from-uploaded-file, cleanup old (retention).</li>
+<li>Daily 02:00 automated backup + weekly (Sun 03:00) cleanup cron; success/failure/restore email notifications.</li>
+<li>Health-check service + scheduler: periodic system health checks with down/recovery email notifications and failure-count tracking.</li>
+</ul>
+<h3>17. Chain Onboarding (<code>chain-onboarding</code>)</h3>
+<ul>
+<li>Current onboarding state; update progress; mark complete (creates chain subscription PENDING/paid or ACTIVE/free).</li>
+</ul>
+<h3>18. Contract Templates (<code>contract-template</code>)</h3>
+<ul>
+<li>List templates (auto-seeds defaults), template by employment type, update template HTML, reset to default; renders template HTML → PDF for employee contract generation.</li>
+</ul>
+<h3>19. Support / Ticketing (<code>support</code>)</h3>
+<ul>
+<li>Create/list/detail tickets, post messages, mark read, close; public contact form; attachments upload/list/delete.</li>
+<li>WebSocket real-time chat: join/leave ticket, typing indicators, ping; token validation + ticket-access verification.</li>
+</ul>
+<h3>20. Users &amp; Staff Management (<code>users</code>)</h3>
+<p>Full HR staff record management:</p>
+<ul>
+<li>Create user, register employee, bulk create, bulk-upload (CSV/import).</li>
+<li>List, pending approvals, draft users, per-restaurant, get, activity.</li>
+<li>Time-off list + status; notes CRUD; documents (list/upload/delete); payslips (list/create); update/delete user.</li>
+<li>Generate employment contract PDF; approval workflow (approve/reject/approve-draft/reject-draft/status); self-registration link generation.</li>
+<li>Super-admin: all-users, create-super-admin, stats; document status/categories/templates; payslip status/delete.</li>
+</ul>
+<h3>21. Platform Auth (<code>auth</code>)</h3>
+<ul>
+<li>Chain signup (creates chain subscription); login; employee register; validate registration token.</li>
+<li>Tenant helpers: verify-domain, check-slug, suggest-slug, check-chain-name, check-email, check-phone.</li>
+<li>Change password, refresh-token, logout; password reset (forgot/verify-reset-otp/reset); email verification (send/verify).</li>
+<li>Enforcement: FeatureAccessService (ACTIVE/TRIAL for <code>@RequireModule</code>), role guards (Manager/UserType/super-admin), multi-tenant chainId isolation.</li>
+</ul>
+<h3>22. POS Devices &amp; Logs (<code>pos-device</code>, <code>pos-logs</code>)</h3>
+<ul>
+<li><strong>POS Devices</strong>: list, stats, diagnostics, get, disconnect, toggle-active, send remote commands to a terminal.</li>
+<li><strong>POS Logs</strong>: devices reporting logs, query POS device logs.</li>
+</ul>
+<h3>23. Load Testing (<code>load-test</code>)</h3>
+<ul>
+<li>Admin harness: trigger a load test, list/detail/delete reports, compare report runs.</li>
+</ul>
+<h3>24. Redis (<code>redis</code>)</h3>
+<ul>
+<li>Shared Redis client wrapper for rate limiting, caching, and quota/usage counters.</li>
+</ul>
+</div></section>
+<section class="doc-section" id="super-admin-platform-backend"><div class="sec-inner">
+<h2 class="sec-title">Super-Admin Platform Backend</h2>
+<p>The GridPos SUPER-ADMIN control plane is a multi-tenant SaaS management layer. All routes are namespaced under <code>/super-admin/*</code> (plus a few <code>/public/*</code> ingestion endpoints and tenant-facing <code>/subscriptions</code>, <code>/referral</code>, <code>/chain-onboarding</code>, <code>/public/plans</code> modules). Authentication uses dedicated super-admin JWTs (<code>type: 'super_admin'</code>), bcrypt password hashing, httpOnly refresh-token cookies, and role-based permissions for platform staff.</p>
+<h3>Authentication (<code>/super-admin/auth</code>)</h3>
+<ul>
+<li>Email/password login issuing a 1-hour access token plus a 7-day httpOnly refresh cookie.</li>
+<li>Refresh-token endpoint to mint a new access token from the cookie.</li>
+<li>Logout that clears refresh tokens/cookies.</li>
+<li>Get authenticated profile and <code>me</code> current-user lookup.</li>
+<li>Create new super-admin accounts (restricted to super-user).</li>
+<li>List all super-admin accounts.</li>
+<li>Enforces active-status checks and last-login tracking; isolates super-admin tokens from tenant admin endpoints.</li>
+</ul>
+<h3>Team Members / Platform RBAC (<code>/super-admin/team-members</code>)</h3>
+<ul>
+<li>Create platform staff members with email, password (bcrypt), name, and avatar.</li>
+<li>Three built-in roles: <code>SUPPORT</code>, <code>MAINTENANCE</code>, <code>ADMIN</code>, each mapped to a distinct permission set.</li>
+<li>Auto-derives granular permissions from the assigned role on create and update.</li>
+<li>List all team members, get one by id, update (re-computes permissions on role change), and delete.</li>
+<li>Role-based access control governing which platform capabilities each staff member can use.</li>
+</ul>
+<h3>Chains / Tenant Management (<code>/super-admin/chains</code>)</h3>
+<ul>
+<li>List all restaurant chains (tenants) on the platform.</li>
+<li>Get full chain detail including restaurants, subscription, and usage.</li>
+<li>Per-chain analytics summary endpoint.</li>
+<li>Delete/offboard a chain tenant.</li>
+</ul>
+<h3>Chain Onboarding (tenant-facing <code>/chain-onboarding</code>)</h3>
+<ul>
+<li>Get-or-create an onboarding progress record for the current chain.</li>
+<li>Update onboarding step/state data.</li>
+<li>Mark onboarding as complete.</li>
+</ul>
+<h3>Plans (<code>/super-admin/plans</code>)</h3>
+<ul>
+<li>Full CRUD for dynamic, module-based subscription plans (name, displayName, price, billing).</li>
+<li>Attach modules (many-to-many <code>PlanModule</code>) and configurable limits (<code>PlanLimit</code>: max restaurants/users/orders/etc.) to each plan.</li>
+<li>List plans (with include-inactive option) and get a single plan with modules and limits.</li>
+<li>Public plans endpoint for marketing/signup surfaces.</li>
+<li>Stripe synchronization (<code>safeSyncToStripe</code>) so plan pricing mirrors to the payment processor.</li>
+</ul>
+<h3>Public Plans (public <code>/public/plans</code>)</h3>
+<ul>
+<li>Public catalog of active plans for pricing pages and signup flow.</li>
+<li>Get a public plan by id.</li>
+<li>Get available add-ons attached to a given plan.</li>
+</ul>
+<h3>Modules Registry (<code>/super-admin/modules</code>)</h3>
+<ul>
+<li>Registry CRUD for system feature modules (e.g. MENU_MANAGEMENT, ORDERING, INVENTORY, LOYALTY, AI_AGENTS).</li>
+<li>List all modules, get one, create, update, delete.</li>
+<li>Group modules by category and list distinct categories.</li>
+<li>Reorder modules via sort-order update for UI presentation.</li>
+</ul>
+<h3>Add-Ons (<code>/super-admin/add-ons</code>)</h3>
+<ul>
+<li>CRUD for purchasable add-ons with type, category, validity type, and price.</li>
+<li>List (with include-inactive) and get single add-on.</li>
+<li>Public add-ons endpoint and add-ons-by-plan lookup for upsell surfaces.</li>
+<li>Per-add-on usage/adoption stats.</li>
+</ul>
+<h3>Subscription (tenant-facing <code>/subscriptions</code>)</h3>
+<ul>
+<li>Get the current chain's active subscription and plan.</li>
+<li>List available add-ons a chain can purchase.</li>
+<li>Purchase an add-on for the chain.</li>
+<li>Cancel an active add-on subscription.</li>
+<li>Resolve the effective set of enabled modules for a chain (plan modules + purchased add-ons) for feature gating.</li>
+</ul>
+<h3>Subscription Coupons (<code>/super-admin/subscription-coupons</code>)</h3>
+<ul>
+<li>Create discount coupons with discount type (percentage/fixed), value, duration (once/repeating/forever), validity window, and status.</li>
+<li>List, filter, and get single coupon.</li>
+<li>Coupon validation endpoint (checks code applicability and limits).</li>
+<li>View per-coupon redemption history (paginated).</li>
+<li>Aggregate coupon analytics (usage/impact).</li>
+<li>Update and delete coupons; tracks the creating admin.</li>
+</ul>
+<h3>Referrals — Platform Admin (<code>/super-admin/referrals</code>)</h3>
+<ul>
+<li>Get and update global referral program settings (reward config).</li>
+<li>Referral program analytics dashboard.</li>
+<li>Top-referrers leaderboard.</li>
+<li>List all referral codes with paginated view and toggle a code active/inactive.</li>
+<li>List all referral records, get one, and update referral status (approve/reject/pay-out lifecycle).</li>
+</ul>
+<h3>Referral — Tenant-Facing (<code>/referral</code>)</h3>
+<ul>
+<li>Get the current chain's own referral code.</li>
+<li>Personal referral stats and paginated list of referrals made.</li>
+<li>List earned rewards and current account/credit balance.</li>
+<li>Public program-info endpoint and referral-code validation.</li>
+</ul>
+<h3>Analytics / Platform Intelligence (<code>/super-admin/analytics</code>)</h3>
+<ul>
+<li>Platform-wide overview (tenants, revenue, growth KPIs).</li>
+<li>Platform revenue analytics and per-chain performance ranking.</li>
+<li>Payment surcharge summary and detailed surcharge transaction listing.</li>
+<li>Deep per-chain drill-downs: dashboard, orders, inventory, customers, marketing, and support analytics.</li>
+<li>Generic per-chain record-detail lookup (<code>chain/:chainId/:module/:recordId</code>) for cross-module inspection.</li>
+</ul>
+<h3>Feature Usage / Metering (<code>/super-admin/feature-usage</code>)</h3>
+<ul>
+<li>Platform-wide feature usage overview aggregated across chains.</li>
+<li>Per-feature usage breakdown across tenants.</li>
+<li>Per-chain feature usage and per-chain daily usage trend.</li>
+<li>Billing alerts derived from usage thresholds (overage/limit warnings).</li>
+<li>On-demand rollup job to recompute/aggregate usage totals.</li>
+</ul>
+<h3>Settings (<code>/super-admin/settings</code>)</h3>
+<ul>
+<li>Get and update platform default limits (default email and SMS quota allocations applied to chains).</li>
+</ul>
+<h3>Support / Help Desk (<code>/super-admin/support</code>)</h3>
+<ul>
+<li>List and filter support tickets across all chains; get single ticket.</li>
+<li>Assign tickets to platform staff and update ticket status.</li>
+<li>Resolve tickets with resolution details.</li>
+<li>Post customer-facing messages and internal-only notes on a ticket.</li>
+<li>Upload, list, and delete ticket attachments.</li>
+<li>Support analytics: overview, by-chain breakdown, and per-super-admin agent performance metrics.</li>
+</ul>
+<h3>AI Agents — Voice/Config (<code>/super-admin/ai-agents</code>)</h3>
+<ul>
+<li>CRUD for AI agent templates (prompt template, first message, voice id) and a default-template selector.</li>
+<li>Manage tenant agents: list/detail, toggle status, assign phone number, and set usage limits.</li>
+<li>ElevenLabs integration: list agents, browse conversations, fetch conversation details/transcript/analysis, and list available voices.</li>
+<li>Global and per-tenant AI usage stats plus usage sync from ElevenLabs.</li>
+<li>AI agent tools CRUD with ElevenLabs config inspection, tool stats, and bidirectional sync (from/to ElevenLabs, single or bulk) and base-URL update.</li>
+</ul>
+<h3>AI Agent — Support Agent (<code>/super-admin/support-agent</code> + tool webhooks)</h3>
+<ul>
+<li>Get support-agent config and setup/update the agent (auto-provisions required tools).</li>
+<li>Manage demo bookings: list, get, update, delete, and booking stats.</li>
+<li>Voice/agent tool webhooks (<code>/super-admin/ai-agent/tools/v2/support</code>): identify chain, return feature info, book a demo, and auto-create support tickets (with voice-triage chain/user provisioning and ticket-number generation).</li>
+</ul>
+<h3>AI Agent Questions / QA Monitoring (<code>/super-admin/ai-agent-questions</code>)</h3>
+<ul>
+<li>List agent questions with filters, plus stats and alert feeds per chain.</li>
+<li>Get question detail, its occurrences, and test history.</li>
+<li>Seed a baseline question set for a chain and extract new questions from recent conversations.</li>
+<li>Run tests across all questions or a single question; update a question definition.</li>
+<li>Mark question alerts as read.</li>
+</ul>
+<h3>Tyro Merchant Config (<code>/super-admin/tyro/configs</code>)</h3>
+<ul>
+<li>List all Tyro payment-terminal configs and list restaurants with their Tyro configuration status.</li>
+<li>Get, upsert, patch, and delete a restaurant's Tyro config.</li>
+<li>Encrypted API-key storage with decrypted-key retrieval for terminal integration.</li>
+</ul>
+<h3>Leads (public ingest <code>/public/leads</code>, admin <code>/super-admin/leads</code>)</h3>
+<ul>
+<li>Public lead-capture ingestion endpoint (with request metadata) for marketing site signups.</li>
+<li>Admin CRUD: list/filter, get, manual create, update, delete leads.</li>
+<li>Scheduled email outreach per lead: schedule, list, and cancel drip emails.</li>
+<li>Email dispatcher: dispatch a single email and a batch processor for all due emails.</li>
+</ul>
+<h3>Grid Assist Leads (public ingest <code>/public/grid-assist-leads</code>, admin <code>/super-admin/grid-assist-leads</code>)</h3>
+<ul>
+<li>Public ingestion of Grid Assist leads plus a "call-started" signal endpoint.</li>
+<li>Admin list/filter, get, update, and delete for the Grid Assist lead pipeline.</li>
+</ul>
+<h3>Lead Scraper (<code>/super-admin/lead-scraper</code>)</h3>
+<ul>
+<li>Start a scraping job by city and target areas, with scroll depth, "only businesses without a website," and "require phone" filters (Google Maps scraping via headless browser).</li>
+<li>Poll job status and list active/past jobs.</li>
+<li>Save a job's results into a named lead list.</li>
+<li>Detect whether a scraped business already has online ordering (competitor detection).</li>
+<li>Manage saved lead lists: list, get, delete.</li>
+</ul>
+<h3>Backup — Platform (<code>/super-admin/backup</code>)</h3>
+<ul>
+<li>Create, list, restore, download, and delete full platform database backups.</li>
+<li>Cleanup of old backups.</li>
+<li>Cron management: view scheduler status and trigger/pause/resume named jobs (<code>daily-backup</code>, <code>weekly-cleanup</code>, <code>custom-backup</code>).</li>
+</ul>
+<h3>Chain Backup (<code>/super-admin/chain-backup</code>)</h3>
+<ul>
+<li>List chains available for backup and export a full per-chain data backup across all chain-scoped models (menu, orders, etc.).</li>
+<li>List, download, and delete a chain's backups.</li>
+<li>Restore from an existing backup or from an uploaded file, with restaurant-id remapping and target-chain resolution for cross-chain/cloning imports.</li>
+</ul>
+<h3>Smart Backup (<code>/super-admin/smart-backup</code>)</h3>
+<ul>
+<li>Preview a chain's data footprint before backup.</li>
+<li>Create a "smart" (selective/optimized) backup for a chain with optional description.</li>
+<li>List a chain's smart backups.</li>
+</ul>
+<h3>Order Backup (<code>/super-admin/order-backup</code>)</h3>
+<ul>
+<li>Preview an order export for a date range before running it.</li>
+<li>Export orders within a date range (archival/offload).</li>
+<li>Restore an order range from an uploaded backup file with restaurant mapping.</li>
+</ul>
+<h3>Cross-Cutting Platform Capabilities</h3>
+<ul>
+<li>Dynamic module-based plans: plans compose modules + limits; tenant feature access is derived from plan modules plus purchased add-ons.</li>
+<li>Usage metering feeds billing alerts and per-chain/feature analytics.</li>
+<li>Stripe sync for plan pricing; encrypted secret storage (Tyro API keys).</li>
+<li>ElevenLabs voice-AI integration for tenant AI agents, usage sync, and support-agent demo booking/ticket automation.</li>
+<li>Lead-generation funnel: public capture + Google-Maps scraping (Grid Assist) → lead lists → scheduled email outreach → demo bookings.</li>
+<li>Multi-tier backup strategy: full platform, per-chain, smart/selective, and order-range archival with restore/clone support.</li>
+<li>Shared <code>ApiResponse&lt;T&gt;</code> <code>{ success, message, data }</code> envelope standardizes all super-admin endpoint payloads.</li>
+</ul>
+</div></section>
+<section class="doc-section" id="admin-panel"><div class="sec-inner">
+<h2 class="sec-title">Admin Panel (Web Dashboard)</h2>
+<p>The GridPos Admin Panel is a Next.js web application used by restaurant owners and chain managers to configure and run their business. It is multi-restaurant (chain-based), subscription-gated (plan/add-on aware, with <code>UpgradePlanPrompt</code> on premium features), real-time (WebSocket sockets for orders/shifts/notifications), and threaded with an AI assistant, guided walkthroughs, and AU-focused payroll/compliance.</p>
+<h3>Onboarding, Home &amp; Account</h3>
+<ul>
+<li><strong>admin-home</strong> — Main landing hub with Home / Business Details / Settings tabs; chain info, voice-support access code, setup banner, subscription caching, user menu.</li>
+<li><strong>dashboard</strong> — Getting-started onboarding checklist (create restaurant, menu categories, items, staff, payment setup) with completion tracking and CTAs.</li>
+<li><strong>setup</strong> — 8-step business onboarding wizard (annual revenue, business registration type, ABN/owners, AU address via Mapbox, ID documents, hardware selection — GridPos Reader/Terminal).</li>
+<li><strong>signup / register</strong> — Email-first workspace signup and multi-step account registration.</li>
+<li><strong>login / forgot-password / reset-password</strong> — Authentication flows.</li>
+<li><strong>billing</strong> — Subscription status (Active/Trial/Past-due/Cancelled), plan display, Stripe checkout + customer portal links, plan change, app-wide payment gate sync.</li>
+<li><strong>restaurants</strong> — Manage store locations (add/view/edit), operating config (tax rate, service charge, delivery radius/pricing, currency, timezone), favourite.</li>
+<li><strong>privacy-policy / terms-service</strong> — Static legal pages.</li>
+</ul>
+<h3>Menu Management</h3>
+<ul>
+<li><strong>menu-overview</strong> — Visual menu browser grouped by category with restaurant-hours panel, search/filters, inline add-item sheet.</li>
+<li><strong>menu-categories</strong> — CRUD categories (color, sort order, customer visibility, active toggle); AI-assistant prefill.</li>
+<li><strong>menu-items</strong> — Full item management: create/edit sheets, size-based walk-in vs delivery pricing, SKU, availability scheduling, bulk import/export, duplicate, menu-engineering analytics, AI features.</li>
+<li><strong>modifiers</strong> — Modifier groups &amp; options wizard (required/optional, min/max), bulk import/export, per-item attachment.</li>
+<li><strong>menu-upsells</strong> — Upsell suggestions scoped as generic, per-category, or per-item; per-restaurant targeting and sort order.</li>
+</ul>
+<h3>Orders &amp; Cashier / Till</h3>
+<ul>
+<li><strong>orders</strong> — Active, Scheduled, History, Payments, Refunds tabs; live order socket updates, stats (today/week/month), customer + order detail sheets.</li>
+<li><strong>cashier</strong> — Daily till/cash-drawer: opening float, sales, payouts, expected vs actual closing, tally variance, open/closed/auto-closed states, per-restaurant.</li>
+<li><strong>cashier-history</strong> — Historical cash-drawer records by date with variance detail.</li>
+<li><strong>payments</strong> — Payment provider settings (Stripe vs Tyro), per-restaurant Tyro terminal config (merchant ID, sandbox/production), enable/disable payments.</li>
+</ul>
+<h3>Customers &amp; Loyalty</h3>
+<ul>
+<li><strong>customers</strong> — Directory with stats (total, VIP, spend), search/filter, add-customer modal, detail sheet.</li>
+<li><strong>loyalty</strong> — Loyalty hub: overview, accounts, punch cards, QR enrolment tabs; program settings (earning/redemption rates, expiry, tiers, auto-enrollment, benefit stacking), setup sheet, tier detail.</li>
+<li><strong>loyalty/dashboard</strong> — Loyalty analytics dashboard.</li>
+<li><strong>referral</strong> — Referral program: shareable code/link and referral tracking.</li>
+</ul>
+<h3>Marketing &amp; Communications</h3>
+<ul>
+<li><strong>marketing/coupon</strong> — Coupons management (discount type &amp; value, rules).</li>
+<li><strong>marketing/cart-abandonment</strong> + <strong>/settings</strong> — Abandoned-cart tracking and recovery-messaging config.</li>
+<li><strong>marketing/email/campaigns</strong> — Email campaigns list with stats.</li>
+<li><strong>marketing/email/create-campaigns</strong> — Build/send an email campaign.</li>
+<li><strong>marketing/email/templates</strong> — Email template library.</li>
+<li><strong>marketing/email/email-history</strong> — Sent/failed email log.</li>
+<li><strong>email-builder</strong> / <strong>marketing/email/email-builder</strong> — Drag-and-drop email builder (GrapeJS-based).</li>
+<li><strong>sms/dashboard</strong> — SMS overview (recent campaigns and activity).</li>
+<li><strong>sms/create</strong> — Create/send SMS campaigns.</li>
+<li><strong>communication-limits</strong> — Plan messaging quotas, add-ons, and usage limits.</li>
+</ul>
+<h3>Reviews &amp; Reputation</h3>
+<ul>
+<li><strong>reviews/index</strong> — Order reviews with rating/search/filter, per-restaurant selection, respond via detail sheet.</li>
+<li><strong>reviews/settings</strong> — Review request settings (email/SMS toggles).</li>
+<li><strong>reviews/google-integration</strong> — Connect Google Business Profile, sync status, respond to Google reviews.</li>
+</ul>
+<h3>Inventory &amp; Suppliers</h3>
+<ul>
+<li><strong>inventory-items</strong> — Stock catalog with images, bulk upload, forecasting sheet, stock levels.</li>
+<li><strong>inventory-categories</strong> — Categorize inventory items.</li>
+<li><strong>inventory-locations</strong> — Storage locations for stock.</li>
+<li><strong>inventory-batches</strong> — Batch/lot tracking with expiry and location.</li>
+<li><strong>inventory-settings</strong> — Enable/disable inventory module chain-wide.</li>
+<li><strong>suppliers</strong> — Supplier directory (CRUD, per-restaurant).</li>
+</ul>
+<h3>Staff, Roles &amp; Devices</h3>
+<ul>
+<li><strong>users</strong> — Employee management: create-user sheet (personal, tax, banking, visa, Xero employment fields), pending-user approval, registration links, bulk upload, stats, detail sheet.</li>
+<li><strong>roles</strong> (positions) — Job positions with department, pay rate; walkthrough-guided.</li>
+<li><strong>department</strong> — Departments CRUD (subscription-gated).</li>
+<li><strong>employee-position</strong> — Assign employees to positions with skill levels (subscription-gated).</li>
+<li><strong>contracts</strong> — Employment contract template editor (full-time/part-time) with merge fields.</li>
+<li><strong>session/pos</strong> — Monitor/manage connected POS devices (status, counts).</li>
+<li><strong>session/employee</strong> — Monitor/manage connected Employee-App devices.</li>
+<li><strong>device-diagnostics</strong> — Device diagnostic tooling.</li>
+</ul>
+<h3>Rostering &amp; Scheduling</h3>
+<ul>
+<li><strong>shift-scheduling</strong> — Roster builder (week/month views), create-shift modal, shift templates, schedule versions, schedule alerts, AI shift-demand prediction, shift-task assignment.</li>
+<li><strong>shift-task-reports</strong> — Task completion reporting (week/day; overview, task details, comments, charts) with live socket updates.</li>
+<li><strong>template-management</strong> — Manage Shift Templates and Task Templates.</li>
+<li><strong>roster/labour-dashboard</strong> — Live labour metrics and cost dashboard (actual vs target, wage %).</li>
+<li><strong>roster/labour-budget</strong> — Set/manage labour budgets/targets.</li>
+<li><strong>roster/leave-admin</strong> — Leave request management (approve/reject, comments).</li>
+<li><strong>roster/set-leave</strong> — Leave policy management (accrual policies).</li>
+<li><strong>roster/visa-compliance</strong> — Visa working-hour compliance monitoring and alerts.</li>
+<li><strong>roster/employment-contracts</strong> — Employee contract records.</li>
+</ul>
+<h3>Payroll &amp; Tax (Australian) + Xero</h3>
+<ul>
+<li><strong>payroll/index</strong> — Australian payroll runs list.</li>
+<li><strong>payroll/create</strong> — Create a payroll run.</li>
+<li><strong>payroll/[id]</strong> — Payroll run detail.</li>
+<li><strong>payroll/settings</strong> — Payroll configuration.</li>
+<li><strong>payroll/payroll-service</strong> — Managed payroll service config.</li>
+<li><strong>payroll/tax-calculator</strong> — Australian pay &amp; tax calculator by tax year.</li>
+<li><strong>payroll/payslips</strong> — Employee's own payslips ("My Payslips").</li>
+<li><strong>payslips/index</strong> — Admin payslip management across employees.</li>
+<li><strong>roster/xero-integration</strong> — Connect/disconnect Xero, sync settings.</li>
+<li><strong>roster/xero-employees</strong> — Xero employee mappings.</li>
+<li><strong>roster/xero-import</strong> — Import data from Xero.</li>
+<li><strong>roster/xero-timesheets</strong> — Timesheet sync to Xero.</li>
+<li><strong>roster/xero-payruns</strong> — Xero pay runs.</li>
+</ul>
+<h3>Reports &amp; Analytics</h3>
+<ul>
+<li><strong>reports/sales</strong> — Sales reports with date-range, payment breakdown (cash/card), comparison, CSV export, AI analytics.</li>
+<li><strong>reports/items</strong> — Item/product performance report.</li>
+<li><strong>reports/operations</strong> — Operational metrics report (charts, export).</li>
+<li><strong>reports/staff</strong> — Staff/labour hours &amp; cost report.</li>
+<li><strong>reports/delivery</strong> — Delivery performance report (times, agents, map).</li>
+</ul>
+<h3>AI Assistant, Voice Agent &amp; Quotas</h3>
+<ul>
+<li><strong>ai-assistant</strong> — Claude-powered chat assistant with conversation sidebar; manages menu, users, shifts, reports through chat (routes to prefilled create sheets).</li>
+<li><strong>ai-agent</strong> — Create/manage AI phone agents (ElevenLabs): system prompt, first message, voice, knowledge base; agent list, call logs, analytics (calls, successful orders, revenue).</li>
+<li><strong>ai-voice-agent</strong> — Voice-agent call monitoring: call logs, transcripts, live status, feedback, embed code.</li>
+<li><strong>ai-quota</strong> — AI text/operation quota usage (used/remaining, status, reset date, per-operation breakdown, upgrade modal).</li>
+<li><strong>voice-quota</strong> — Voice-minutes quota usage (minutes, calls, add-ons, upgrade modal).</li>
+</ul>
+<h3>Website / CMS</h3>
+<ul>
+<li><strong>cms/layout</strong> — Choose a website layout template (Classic, Modern, Coffee, Pizza).</li>
+<li><strong>cms/home-builder</strong> — Visual inline homepage builder with editable sections (hero, navbar, categories, about, loyalty, reviews, footer).</li>
+<li><strong>cms/pages</strong> + <strong>/[id]</strong> — Manage website CMS pages/content (rich text, components, settings).</li>
+<li><strong>cms/preview</strong> (classic/coffee/modern/pizza + catch-all) — Live website layout previews.</li>
+<li><strong>cms/customer-display</strong> — Customer-facing display screen content and slide duration config.</li>
+</ul>
+<h3>Delivery &amp; Integrations</h3>
+<ul>
+<li><strong>delivery/integrations</strong> — Delivery integrations hub.</li>
+<li><strong>delivery/doordash</strong> — DoorDash Drive third-party delivery management.</li>
+<li><strong>delivery/uber-direct</strong> — Uber Direct delivery management.</li>
+<li><strong>delivery/agents</strong> — In-house delivery agents (assignment, on-duty status, Mapbox map).</li>
+<li><strong>delivery/live-map</strong> — Real-time agent tracking map (Mapbox + socket coordinates).</li>
+</ul>
+<h3>Alerts &amp; Notifications</h3>
+<ul>
+<li><strong>alerts/index</strong> — Alert Management hub with stats.</li>
+<li><strong>alerts/active-alerts</strong> — Currently active alerts.</li>
+<li><strong>alerts/alert-logs</strong> — Historical alert log.</li>
+<li><strong>alerts/create</strong> &amp; <strong>alerts/[id]/edit</strong> — Create/edit alert rules.</li>
+<li><strong>notifications/templates</strong> — Notification template management.</li>
+<li><strong>notifications/logs</strong> — Sent notification tracking.</li>
+<li><strong>admin-notifications</strong> — In-app notification center (unread counts, restaurant activity feed).</li>
+</ul>
+<h3>TV Display &amp; Operations</h3>
+<ul>
+<li><strong>tv-display</strong> — Configure kitchen/front TV display screens (slides, auto-advance, access codes).</li>
+<li><strong>logs</strong> — POS device activity logging across the chain by time range.</li>
+<li><strong>support</strong> — Support ticket center (create/track tickets, stats).</li>
+<li><strong>load-test</strong> — API load-test dashboard.</li>
+<li><strong>walkthrough-test</strong> — Internal test panel for the guided walkthrough system.</li>
+</ul>
+<h3>Cross-cutting components</h3>
+<p>Major feature component groups back these pages: <code>Menu/</code>, <code>Inventory/</code>, <code>Orders/</code> + <code>OrderSheet</code>, <code>ShiftScheduling/</code> (week/month, AI prediction, versioning), <code>Payroll/</code>, <code>HomeBuilder/</code> + <code>Cms/</code> (RichTextEditor, GrapeJSEditor), <code>AIAnalytics/</code>, <code>ai-assistant/</code> (ChatPanel), <code>ElevenLabsMonitoring/</code>, <code>loyalty/</code>, <code>Reviews/</code>, <code>sms/</code>, <code>Email/</code>, <code>walkthrough/</code> (guided tours), <code>StickyChatbot</code>, and <code>WebSocketProvider</code> (real-time backbone).</p>
+</div></section>
+<section class="doc-section" id="super-admin-web-console"><div class="sec-inner">
+<h2 class="sec-title">Super-Admin Web Console</h2>
+<p>Platform-operator console (Next.js) for running the GridPos multi-tenant SaaS. All data flows through <code>/super-admin/*</code> APIs; auth uses a super-admin bearer token with a <code>me</code>/<code>isSuperUser</code> RBAC check.</p>
+<h3>Dashboard &amp; Platform Overview</h3>
+<ul>
+<li><strong>Welcome dashboard</strong> — greets the signed-in admin; redirects to <code>/login</code> if the session is invalid.</li>
+<li><strong>Headline KPI tiles</strong> — Total Chains, Active Plans, Revenue, and System Health at a glance.</li>
+<li><strong>Quick actions</strong> — one-click links to Manage Plans, Manage Modules, and Restaurant Chains.</li>
+</ul>
+<h3>Tenant (Chain) Management</h3>
+<ul>
+<li><strong>Chains list</strong> — every restaurant chain with logo, subscription status (ACTIVE/TRIAL/none), plan + price/cycle, and counts of branches, users, and customers.</li>
+<li><strong>Portfolio stat cards</strong> — totals for chains, active subscriptions, branches, and users across the platform.</li>
+<li><strong>Delete chain</strong> — cascading permanent delete (branches, users, customers, menus, orders, subscription/billing) behind a typed confirmation dialog.</li>
+<li><strong>Chain detail page</strong> — header with slug/website/HQ/join date plus analytics: total orders, total revenue, avg order value, customers.</li>
+<li><strong>Chain subscription panel</strong> — current plan, status, price, next billing date, and the list of included modules (with premium add-on pricing).</li>
+<li><strong>Chain revenue trends</strong> — monthly revenue/order bars with month-over-month growth %, plus orders-by-status breakdown.</li>
+<li><strong>Chain branches &amp; users</strong> — inline lists of branches (active/inactive) and users (name/email/role), with menu-item/category counts.</li>
+</ul>
+<h3>Subscription Plans &amp; Billing</h3>
+<ul>
+<li><strong>Plans catalog</strong> — cards showing display name, price/billing cycle (Monthly/Yearly/Lifetime), trial days, active/public flags, included modules, plan limits, and active-subscription counts.</li>
+<li><strong>Create plan</strong> — form for name, pricing, currency (USD/EUR/GBP/AUD), billing cycle, trial days, sort order, active/public toggles.</li>
+<li><strong>Module selection per plan</strong> — pick modules grouped by category; premium modules get individual add-on pricing.</li>
+<li><strong>Plan limits editor</strong> — configurable caps (MAX_RESTAURANTS, MAX_ORDERS_MONTHLY, MAX_USERS, MAX_MENU_ITEMS, MAX_STORAGE_GB, MAX_SMS/EMAIL_MONTHLY, MAX_API_CALLS_DAILY, MAX_API_REQUESTS_HOURLY, MAX_AI_OPERATIONS_MONTHLY), −1 = unlimited.</li>
+<li><strong>AI token add-ons</strong> — when the OpenAI module is included, attach recommended AI token packs; auto-sets MAX_AI_TOKENS_MONTHLY, incl. a custom $-to-token calculator ($1 = 10,000 tokens).</li>
+<li><strong>Plan delete</strong> — only when no active subscriptions exist.</li>
+</ul>
+<h3>System Modules</h3>
+<ul>
+<li><strong>Module registry by category</strong> — total/active/inactive counts; each module shows icon, display name, machine name, premium badge, active status.</li>
+<li><strong>Create/edit module</strong> — via side sheet (ModuleFormSheet).</li>
+<li><strong>Drag-and-drop reordering</strong> — reorder modules within a category (dnd-kit) persisting sort order.</li>
+</ul>
+<h3>Promo / Subscription Coupons</h3>
+<ul>
+<li><strong>Coupon table</strong> — code, name, discount (percentage or fixed, with optional max cap), validity window, redemption counts, status (ACTIVE/EXPIRED/DISABLED).</li>
+<li><strong>Create coupon</strong>, search, paginate, edit, enable/disable toggle, and delete.</li>
+<li><strong>First-time-only &amp; duration rules</strong> — coupon model supports first-time-only and discount-duration options.</li>
+</ul>
+<h3>Analytics</h3>
+<ul>
+<li><strong>Platform analytics</strong> — period-filtered (Today→This Year) overview of active chains, revenue, MRR/ARR, orders, restaurants, customers, each with previous-period comparison deltas.</li>
+<li><strong>Top performing chains</strong> — leaderboard ranked by revenue with orders, avg order value, locations, customers, and growth %.</li>
+<li><strong>Communication analytics</strong> — per-chain and platform email/SMS usage split into quota-limited vs exempt (OTP/password/order-confirmation) with type breakdowns.</li>
+<li><strong>Feature usage matrix</strong> — chain × module heatmap of actual usage, plan-limit "near/over" alerts, and upsell candidates flagged by percent-used.</li>
+<li><strong>Surcharge &amp; tips analytics</strong> — card surcharge and tip revenue with filters (chain, period, custom range, payment method); KPI strip (surcharge, tips, card volume, txn count, avg surcharge, effective rate), paginated transaction table, and time-series/by-chain/by-method charts.</li>
+</ul>
+<h3>Backup &amp; Restore</h3>
+<ul>
+<li><strong>Full database backup</strong> — create (optionally compressed), list, download (auth-guarded blob), delete, and upload-&amp;-restore an entire <code>.sql</code>/<code>.sql.gz</code> dump.</li>
+<li><strong>Backup automation (cron)</strong> — view scheduled jobs (daily backup, weekly cleanup), next-run times, and trigger/pause/resume each job.</li>
+<li><strong>Chain data backup</strong> — per-chain backup/restore of menu, users, and roster data with cross-chain compatibility; restore into an existing chain, from an uploaded file, or into a brand-new chain created from the backup.</li>
+<li><strong>Smart backup</strong> — scans a chain's tables and backs up only populated ones (skips empty), with a data-preview showing record counts per table before creating.</li>
+<li><strong>Date-range (order) backup</strong> — export everything a chain created in a date window as gzipped JSON, preview record counts, and restore into a target chain (idempotent — existing rows skipped, IDs/timestamps preserved, error reporting).</li>
+</ul>
+<h3>Leads, Demos &amp; Lead Generation</h3>
+<ul>
+<li><strong>Leads CRM</strong> — inbound enquiries (from landing forms) + manual prospects with status pipeline (NEW→CONTACTED→QUALIFIED→WON→LOST) and source tagging; search, filter, paginate, create.</li>
+<li><strong>Lead detail drawer</strong> — full record (company, website, POS system, role), internal notes, status changes.</li>
+<li><strong>Per-lead email scheduling</strong> — compose HTML emails and send now / in N minutes-hours-days / at a specific time; track SCHEDULED/SENT/FAILED/CANCELLED and cancel pending sends.</li>
+<li><strong>Demos</strong> — filtered view of demo-booking submissions (same leads store, <code>metadataSource=demo</code>) with POS/owner/CTA-source columns and confirmation-email scheduling.</li>
+<li><strong>Lead generation (Google Maps scraper)</strong> — sweep Australian cities/suburbs by business type with filters (min rating/reviews, require phone/address, only-without-website, scrolls per area); live job progress polling.</li>
+<li><strong>Direct restaurant lookup</strong> — Google Places autocomplete to pull a single restaurant's details.</li>
+<li><strong>Menu/POS detection</strong> — detect a prospect's online-ordering platform (gridpos / aggregator / website-builder) or flag "no online ordering" as a strong lead.</li>
+<li><strong>Saved lists &amp; CSV export</strong> — save scrape results as named lists, browse/search them, view details, and export to CSV.</li>
+</ul>
+<h3>Support</h3>
+<ul>
+<li><strong>Support ticket queue</strong> — cross-chain tickets with stats (total/open/in-progress/resolved), search, and filters by status, priority, category, chain, assignee.</li>
+<li><strong>Real-time updates</strong> — WebSocket notifications for new tickets, updates, new messages, unread badges, and "assigned to you."</li>
+<li><strong>Ticket detail</strong> — dedicated <code>/support/[ticketId]</code> conversation view with message/attachment counts.</li>
+</ul>
+<h3>Support Voice Agent (ElevenLabs)</h3>
+<ul>
+<li><strong>Demo bookings inbox</strong> — inbound demo-call bookings created by the AI phone agent, with stats (pending/scheduled/completed/total), search, and status filters.</li>
+<li><strong>Booking detail</strong> — contact info, number of restaurants, current POS, interests, caller notes, ElevenLabs call ID; update status, set scheduled time, add outcome notes, delete.</li>
+<li><strong>Agent configuration</strong> — create/update the ElevenLabs support agent and its tools (agent name, first message, system prompt, phone number, voice ID).</li>
+</ul>
+<h3>AI Voice Agents</h3>
+<ul>
+<li><strong>Global usage dashboard</strong> — active/total agents, 30-day calls (success/fail), minutes, orders placed, estimated cost, tokens.</li>
+<li><strong>Agent templates</strong> — create and manage reusable AI agent templates (TemplateFormSheet/TemplatesList).</li>
+<li><strong>Tenant agents</strong> — monitor per-chain deployed agents.</li>
+<li><strong>Usage analytics</strong> — per-tenant call/minute/token/cost breakdown; sync live usage from ElevenLabs.</li>
+<li><strong>Tools management</strong> — CRUD AI-agent tools with stats (system/custom/by-category) and two-way sync to/from ElevenLabs.</li>
+</ul>
+<h3>Referrals</h3>
+<ul>
+<li><strong>Referral program dashboard</strong> — totals, pending/qualified/rewarded/expired, rewards given, active codes, conversion rate.</li>
+<li><strong>Referrals table</strong> — referrer chain, referee (new chain), code, date, status; manually qualify or mark rewarded.</li>
+<li><strong>Top referrers leaderboard</strong> — ranked chains by successful referrals and rewards earned.</li>
+<li><strong>Program settings</strong> — enable/disable; configure referrer and referee reward type (credit / % discount / fixed discount / free months) and value, max rewards per referrer, and days-active qualification window.</li>
+</ul>
+<h3>Team Members (RBAC)</h3>
+<ul>
+<li><strong>Team roster</strong> — members with avatar, role badge (SUPPORT/MAINTENANCE/ADMIN), active status, join date, last login; counts of total/active/support.</li>
+<li><strong>Create/edit/delete members</strong> — with granular permission flags (dashboard, support, tickets, chains, analytics, manage users, manage plans); restricted to super users.</li>
+<li><strong>Password visibility toggle</strong> and avatar URL support on member creation.</li>
+</ul>
+<h3>Tyro EFTPOS Configuration</h3>
+<ul>
+<li><strong>Per-restaurant Tyro config</strong> — table of all restaurants with configured/active status, environment (Sandbox/Production), and merchant ID; stats for total/configured/production.</li>
+<li><strong>Configure credentials</strong> — set API key (write-only, AES-256-GCM encrypted, never returned to any UI), merchant ID, optional terminal ID, environment, and active toggle.</li>
+<li><strong>Remove config</strong> — deletes the encrypted key and blocks Tyro payments for that restaurant.</li>
+</ul>
+</div></section>
+<section class="doc-section" id="customer-web-ordering-app"><div class="sec-inner">
+<h2 class="sec-title">Customer Web Ordering App</h2>
+<p>Diner-facing online ordering site (Next.js) resolved per chain via <code>chainId</code> (URL param or localStorage). Global providers: Cart, OrderType, Loyalty, and Theme.</p>
+<h3>Landing / Storefront (CMS-driven)</h3>
+<ul>
+<li><strong>Multi-theme landing pages</strong> — four layouts (Classic, Modern, Pizza, Coffee) selected by the chain's CMS layout, dynamically code-split.</li>
+<li><strong>CMS-configurable sections</strong> — Navbar, Hero, Categories (with featured categories), About Us, Reviews, Loyalty, Footer, plus per-chain theme colors.</li>
+<li><strong>Chain website redirect</strong> — auto-redirects the landing page to the chain's own configured website/custom domain when set (loop-safe).</li>
+<li><strong>Store locator</strong> — landing section listing store locations.</li>
+<li><strong>Loyalty showcase &amp; reviews</strong> — landing sections promoting the rewards program and displaying customer reviews.</li>
+</ul>
+<h3>Menu Browsing</h3>
+<ul>
+<li><strong>Restaurant + menu load</strong> — fetches restaurants and menu for the chain; restaurant selection persisted.</li>
+<li><strong>Category filtering, search, and sorting</strong> — filter by category, text search, and sort (default / price low→high / high→low).</li>
+<li><strong>Grid/list view toggle</strong> and best-sellers / recommended-items sections.</li>
+<li><strong>Item detail modal</strong> — sizes (SizeSelector), modifier groups and options incl. nested modifiers, quantity, and per-item pricing that respects order type.</li>
+<li><strong>Item-as-modifier support</strong> — menu items can be added as modifiers with their own nested modifiers.</li>
+<li><strong>Quick-add modal</strong> — fast add for simple items without full customization.</li>
+<li><strong>Cooking instructions</strong> — per-item special-instruction entry (CookingInstructionsModal).</li>
+<li><strong>Deep-linkable menu</strong> — supports item and category selection via URL params.</li>
+</ul>
+<h3>Order Type, Timing &amp; Location</h3>
+<ul>
+<li><strong>Pickup vs delivery</strong> — order-type context that drives walk-in vs delivery pricing (including per-size pricing).</li>
+<li><strong>Order start flow</strong> — multi-step modal for choosing order type, timing, delivery address, and restaurant.</li>
+<li><strong>Scheduled orders</strong> — order now (ASAP) or schedule for a later time, with schedule notes.</li>
+<li><strong>Delivery address &amp; distance</strong> — capture address/city/zip/notes; Mapbox driving-distance lookup and browser geolocation for nearest-store logic.</li>
+<li><strong>Closed-store handling</strong> — modal when a restaurant is outside operating hours.</li>
+</ul>
+<h3>Cart &amp; Checkout</h3>
+<ul>
+<li><strong>Server-synced cart</strong> — cart persisted server-side via session ID + optional auth token, with optimistic UI, debounced quantity updates, and race-condition handling.</li>
+<li><strong>Guest-to-user cart merge</strong> — merges the guest cart into the account on login; clears on logout; refetches on restaurant change.</li>
+<li><strong>Cart sidebar &amp; mobile cart</strong> — desktop sidebar plus mobile cart button/sheet with item edit, duplicate, quantity, and remove.</li>
+<li><strong>Coupons</strong> — apply promo codes, browse available coupons (CouponsModal), validate, and see discount/errors.</li>
+<li><strong>Loyalty redemption at checkout</strong> — toggle to redeem points ($0.01/point) with server-calculated points-earned and discount preview.</li>
+<li><strong>Punch-card rewards</strong> — cart strips showing punch-card progress and automatic redemption of earned free items/discounts.</li>
+<li><strong>Order totals</strong> — subtotal, tax, discounts, delivery fee, service/surcharge, and tips reflected in the summary.</li>
+<li><strong>Order notes</strong> — general order-level notes.</li>
+</ul>
+<h3>Payments</h3>
+<ul>
+<li><strong>Stripe card payments</strong> — Stripe Elements (PaymentElement) with per-restaurant publishable key, confirm-on-client, and success handling; amounts in cents with order summary.</li>
+<li><strong>Tyro EFTPOS payments</strong> — dedicated Tyro payment modal for terminal-based EFTPOS with surcharge/tip support.</li>
+<li><strong>Order success modal</strong> — celebratory confirmation with order info after placement.</li>
+</ul>
+<h3>Authentication</h3>
+<ul>
+<li><strong>Phone OTP login</strong> — passwordless flow: enter phone (with country code) → 6-digit OTP → success; resend timer; stores access token.</li>
+<li><strong>Login modal</strong> — inline login prompt reused across menu, cart, and profile.</li>
+</ul>
+<h3>Profile &amp; Account</h3>
+<ul>
+<li><strong>Profile overview</strong> — member since, last visit, total orders/spent, avg order value, VIP flag, favorite restaurant, and dietary/order preferences.</li>
+<li><strong>Personal info</strong> — edit first/last name, email, phone, date of birth, address, and avatar.</li>
+<li><strong>Order history</strong> — past orders with status, type, totals, loyalty points earned/redeemed, and per-order summary stats.</li>
+<li><strong>Invoice &amp; reorder</strong> — view an order invoice (InvoiceModal) and re-add a past order's items to the cart.</li>
+<li><strong>Order review prompt</strong> — flags orders not yet reviewed.</li>
+<li><strong>FAQs</strong> — categorized, expandable help content fetched per chain.</li>
+</ul>
+<h3>Loyalty &amp; Rewards</h3>
+<ul>
+<li><strong>Rewards dashboard</strong> — points balance, total earned/redeemed, tier standing, and progress to the next tier with points/spend needed.</li>
+<li><strong>Tier system</strong> — multiple tiers with colors, thresholds, and maintenance/downgrade rules (12-month spend, deadline).</li>
+<li><strong>Points transactions</strong> — history of earn/redeem transactions with descriptions and order amounts.</li>
+<li><strong>Available rewards</strong> — browse and redeem catalog rewards.</li>
+<li><strong>Punch cards</strong> — per-card progress toward free reward items/categories.</li>
+<li><strong>Add to wallet</strong> — add loyalty/punch passes to Apple Wallet and Google Wallet.</li>
+</ul>
+<h3>Order Tracking</h3>
+<ul>
+<li><strong>Live delivery tracking</strong> — public tokenized page with a Mapbox map showing store, drop-off, and live driver markers.</li>
+<li><strong>Real-time driver location</strong> — Socket.IO subscription for agent location and delivery status changes, with 30s polling fallback.</li>
+<li><strong>Status timeline &amp; ETA</strong> — human-readable status copy (received → preparing → picked up → in transit → delivered), estimated time, and driver call button.</li>
+</ul>
+<h3>Reviews</h3>
+<ul>
+<li><strong>Tokenized review page</strong> — validates a review link, shows order details and items.</li>
+<li><strong>Overall + per-item ratings</strong> — 5-star overall rating with labels plus optional per-item ratings and comments; expiry/invalid/already-submitted states and a thank-you confirmation.</li>
+</ul>
+<h3>Cross-App / Misc</h3>
+<ul>
+<li><strong>ElevenLabs voice widget</strong> — embedded conversational AI voice agent on the storefront.</li>
+<li><strong>Google reviews API route</strong> — server route (<code>/api/google-reviews</code>) fetching Google Places reviews/ratings for display.</li>
+<li><strong>Theming</strong> — ThemeContext applies chain-configured colors across pages.</li>
+<li><strong>App layout</strong> — shared AppLayout with back button/profile controls, ProfileSidebar, navbar, and footer.</li>
+</ul>
+</div></section>
+<section class="doc-section" id="mobile-apps"><div class="sec-inner">
+<h2 class="sec-title">Mobile Apps (React Native)</h2>
+<p>GridPos ships four native React Native apps that share a common backend. Each targets a distinct role: the in-store till (PosSystem), the owner/manager console (AdminApp), the staff app (EmployeeApp), and the diner ordering app (customer-app).</p>
+<h3>1. PosSystem — Main POS Terminal App</h3>
+<p>The core till application: order taking, Tyro EFTPOS payments, receipt/KOT printing, offline mode, a customer-facing display, and an employee/clock-in mode. Built with Redux (auth, theme) plus Zustand stores (offline, customer display).</p>
+<p><strong>Authentication &amp; Landing</strong></p>
+<ul>
+<li>Landing screen — branded splash with "Get Started" entry.</li>
+<li>Login by access code — numeric PIN pad (up to 6 digits) with two modes: "Access POS" and "Clock In/Out".</li>
+<li>Offline entry point — a direct "Offline Mode" button that resets navigation straight into offline ordering when enabled.</li>
+<li>Token verification on Home mount keeps the device session valid.</li>
+</ul>
+<p><strong>Home / Order Entry</strong></p>
+<ul>
+<li>Two home layouts (HomeScreen, HomeScreen2) — order-type launcher tiles for Walk-in, Pickup, and Delivery over a branded background; HomeScreen2 adds gradient styling, device heartbeat, remote device command channel, network-status awareness, and customer-display sync.</li>
+<li>Numpad modal, customer-info modal, and employee-details modal launched from the home tiles.</li>
+<li>Loyalty scan capture — camera/scanner hook to attach a loyalty account to an order.</li>
+<li>Shift modal — clock-in/out prompt surfaced from home.</li>
+<li>TakeOrder screen — guided flow: choose order type → phone lookup/verification → create or match customer (name/address capture for new/delivery), including per-restaurant VIP stats.</li>
+</ul>
+<p><strong>Order Building &amp; Checkout (OrderScreen)</strong></p>
+<ul>
+<li>Split-pane ordering UI: categories sidebar, menu-items panel, order-details panel.</li>
+<li>Nested modifier selection (modifier sidebar + options panel) with multi-select/required groups.</li>
+<li>Item sizes, quantities, per-line notes, and order-level customer/order-type context.</li>
+<li>Live customer-display push — cart contents mirror to the second screen as items are added.</li>
+<li>Tyro EFTPOS card payment inline, with a processing modal that follows Tyro cert UI rules (status messages, cancel, no dismiss).</li>
+<li>Alipay payment path.</li>
+<li>Split-payment support.</li>
+<li>Loyalty scan/redeem during checkout.</li>
+<li>Receipt modal + printed receipt via PrinterContext.</li>
+</ul>
+<p><strong>All Orders (order management)</strong></p>
+<ul>
+<li>Unified order list with type header and counts (all / pickup / delivery / walk-in / pending / ready).</li>
+<li>Grid and list panels, detail panel + bottom-sheet detail view.</li>
+<li>Date-range filtering, filter modal, and search via numpad/customer-info modals.</li>
+<li>Real-time updates over an order socket.</li>
+<li>Actions: reprint, refund (Tyro refund flow with signature/processing modals), issue voucher, generate coupon.</li>
+<li>SWR caching for fast reloads.</li>
+</ul>
+<p><strong>Cashier / Cash Management</strong></p>
+<ul>
+<li>Cashier day screen — open/close the cash drawer day; tracks starting amount, total sales, payouts, expected vs actual closing, and tally/variance.</li>
+<li>Opening verification modal — count opening float by denomination, compute opening variance.</li>
+<li>Add-money, payout (with reason), and close-day modals; enforces closing the previous day before opening a new one.</li>
+<li>Cashier history — calendar-driven browse of past days with full denomination breakdown, payouts, closing notes, and reprint of the day report.</li>
+</ul>
+<p><strong>Delivery Dispatch</strong></p>
+<ul>
+<li>In-house dispatch mirroring the admin agents page: scope to this store / any chain store / all stores.</li>
+<li>Lists delivery agents and unassigned delivery orders; batch-select orders and assign to an agent.</li>
+<li>Mapbox static-image map rendering store + numbered order pins with haversine distance calc.</li>
+</ul>
+<p><strong>Offline Mode</strong></p>
+<ul>
+<li>Offline settings — toggle offline mode, download full menu data (categories, items, modifiers, coupons), image cache with size/progress, last-sync time, and manual sync of queued orders.</li>
+<li>Offline order screen — full standalone ordering (categories, items, nested modifiers, sizes, coupons) with Australian cash denomination handling, pending-order queue, and sync status.</li>
+<li>offlineSyncService downloads menu data and reconciles queued orders when back online; imageCacheService via react-native-fs.</li>
+</ul>
+<p><strong>Menu &amp; Catalog Management (on-device)</strong></p>
+<ul>
+<li>Categories — CRUD, color, sort order, active toggle, per-restaurant custom name/image, hide-in-POS.</li>
+<li>Menu items / items-of-category — browse and manage items, link to inventory items, stock flags, images, pull-to-refresh.</li>
+<li>Menu settings — split category-settings and menu-settings editors with local storage caching.</li>
+<li>Modifiers — modifier groups (multi-select/required) and options with flags (recommended, bestseller, new, default, popular).</li>
+<li>Coupons — list/detail panels, usage-history and statistics modals, coupon generation.</li>
+</ul>
+<p><strong>Settings</strong></p>
+<ul>
+<li>Settings hub — routes to Device, Store, Printer, Customer Display, Offline, Tyro, timings, etc.; debug-logging toggle.</li>
+<li>Store settings — name, phone, email, address, and pickup/delivery toggles with validation.</li>
+<li>Store timings — per-day pickup and delivery open/close windows.</li>
+<li>Special hours — date-range overrides (closed or custom hours), recurring flag, notes.</li>
+<li>Device settings — device identity + OTA APK update check/download (versionName/Code, changelog, size).</li>
+<li>Printer settings — Bluetooth/USB/network printer scanning + pairing, per-category printer routing for KOT splitting.</li>
+<li>Customer display settings — configure second-screen slideshow: slides, timing (4/5/6s), order-display mode.</li>
+</ul>
+<p><strong>Printing</strong></p>
+<ul>
+<li>ESC/POS builder + raster helpers; drivers for Generic Bluetooth, Generic USB, Network, and Sunmi built-in printers.</li>
+<li>Receipt and kitchen-order-ticket printing routed by category to the correct station printer.</li>
+</ul>
+<p><strong>Customer-Facing Display</strong></p>
+<ul>
+<li>Second-screen store drives live order items/totals plus an idle slideshow of promo images/menu items, with configurable display mode.</li>
+</ul>
+<p><strong>Employee Mode (on the till)</strong></p>
+<ul>
+<li>Employee dashboard — today's shift + upcoming shifts, live timer card, task list, clock button.</li>
+<li>Clock in/out with break start/end and GPS location validation.</li>
+<li>Task detail — view/complete assigned shift tasks with notes and photo upload.</li>
+<li>Activity log — grouped timeline of clock/break/task events.</li>
+<li>Employee profile — theme toggle, logout.</li>
+<li>activityLogService batches "what the user is doing on the POS" to the backend for the admin Logs page.</li>
+</ul>
+<p><strong>Payment Feature Module (Tyro EFTPOS — cert-grade)</strong></p>
+<ul>
+<li>Tyro hub + settings — terminal pairing, receipt toggles, surcharge toggle, sandbox/production environment; API key stays server-side (tyroService proxies each call).</li>
+<li>Retail purchase — approved/declined/cancelled/reversed flows, integer-cents amounts, live headless status modal, customer + merchant receipt copies.</li>
+<li>Retail refund — must reference an original approved purchase; validates amount ≤ remaining headroom.</li>
+<li>Pre-authorisation — open/close/void with increment history.</li>
+<li>Bar tabs — open/close/void tabs stored locally, items list, receipts viewer.</li>
+<li>Cashout — integrated purchase-with-cashout; refunds only the purchase portion.</li>
+<li>Alipay — purchase + refund with status badges and receipt viewer.</li>
+<li>Split payment modal — multi-tender splitting.</li>
+<li>Reconciliation report — pick business day, summary/detail, text/xml, parsed report viewer.</li>
+<li>Tyro question modal, pairing debug log, native module bridge, error/config helpers, report parser.</li>
+</ul>
+<h3>2. AdminApp — Owner/Manager Mobile App</h3>
+<p>A phone console giving owners/managers near-parity with the admin web. Themed (light/dark), tab + stack navigation, with a large "More" menu. Login is email/password.</p>
+<p><strong>Auth &amp; Shell</strong></p>
+<ul>
+<li>Splash + email/password login.</li>
+<li>Home dashboard — quick-action tiles (Add Item, Menu, New Order, Low Stock, Reports) plus KPIs.</li>
+<li>More menu — grouped launcher: Main, Operations, Staff &amp; Admin, Labour, Sales &amp; Delivery, System.</li>
+<li>Profile screen and admin notifications (source-tagged).</li>
+<li>AI Assistant — conversational assistant hitting the Claude chatbot, rendering markdown replies + tool-call summaries with a persistent session.</li>
+</ul>
+<p><strong>Orders</strong></p>
+<ul>
+<li>Orders list, order detail.</li>
+<li>New order — categories sidebar + items grid + cart bar with modifier detail sheet (condensed POS flow).</li>
+<li>Cart review — per-line modifiers/qty/notes before placing.</li>
+</ul>
+<p><strong>Cashier</strong></p>
+<ul>
+<li>Cashier overview with selectable date ranges; cashier day detail (sales, payouts, closing/tally).</li>
+</ul>
+<p><strong>Customers</strong></p>
+<ul>
+<li>Customer list with loyalty tier labels; customer detail; create/edit customer form.</li>
+</ul>
+<p><strong>Menu</strong></p>
+<ul>
+<li>Menu overview, items list, and multi-step item form (basic details → stores/chainwide vs per-restaurant pricing → channels walk-in/delivery).</li>
+<li>Categories + category form, modifiers + modifier form.</li>
+<li>Menu upsells editor — Generic / By Category / By Item scopes, reorder, restaurant scope, active toggle.</li>
+</ul>
+<p><strong>Inventory</strong></p>
+<ul>
+<li>Inventory dashboard, items list + item detail + item form.</li>
+<li>Batches list + batch form, categories + category form, locations + location form.</li>
+<li>Suppliers list + supplier form.</li>
+<li>Low stock and expiring-soon views.</li>
+</ul>
+<p><strong>Delivery</strong></p>
+<ul>
+<li>Delivery agents — dispatch: pick agent, select unassigned orders, assign as a batch.</li>
+<li>Live map — agent on/off-duty status, last ping, active deliveries.</li>
+<li>Delivery integrations — DoorDash Drive / Uber Direct list, enable/disable toggle, delete, credential form with masked secrets.</li>
+</ul>
+<p><strong>Labour</strong></p>
+<ul>
+<li>Labour dashboard — labour analytics by restaurant + date range (live metrics, summary, daily).</li>
+<li>Labour budgets list + budget form.</li>
+<li>Payroll settings — pay cycle, period start, financial year.</li>
+</ul>
+<p><strong>Marketing</strong></p>
+<ul>
+<li>Coupons — list, detail, create/edit form.</li>
+<li>Loyalty — hub (program status + analytics, members list, tier management), full create/edit setup wizard (basic / points / tiers), and member accounts list with filters.</li>
+<li>SMS — analytics dashboard, campaigns list, and campaign form (audience targeting, message, promo code, custom link, schedule, live recipient preview).</li>
+</ul>
+<p><strong>Reviews</strong></p>
+<ul>
+<li>Reviews list; review detail with reply + flag actions.</li>
+</ul>
+<p><strong>Reports</strong></p>
+<ul>
+<li>Reports hub with a period bar.</li>
+<li>Sales report — 7 sub-views (Summary / By Item / By Category / By Hour / Order Type / By Store / Trends) with KPI hero and charts.</li>
+<li>Items report — performance KPIs, top/low performers, ranked table.</li>
+<li>Operations report — labour vs inventory cost over time.</li>
+<li>Staff report — shift performance, hours summary, per-shift table.</li>
+<li>Delivery report — Summary / By Area / By Driver / Performance / Heatmap.</li>
+</ul>
+<p><strong>Staff (scheduling)</strong></p>
+<ul>
+<li>Staff overview + staff list + staff form.</li>
+<li>Scheduling — week view with day-by-day shifts and new-shift FAB.</li>
+<li>Shift form — full CreateShiftDto (date, times, position, tasks, assignees, rates, overtime multiplier, required count, break/lunch durations, paid-break, open-shift).</li>
+<li>Positions list + position form.</li>
+</ul>
+<p><strong>Staff Admin</strong></p>
+<ul>
+<li>Departments + department form; roles + role form.</li>
+<li>Leave management — approvals with status tabs + approve/reject.</li>
+<li>Leave policies + policy form.</li>
+<li>Inventory alerts center (active logs / configured alerts) + alert form + alert log history.</li>
+<li>Template management — shift templates / task templates / breaks.</li>
+<li>Shift task reports — read-only per restaurant + date task completion.</li>
+</ul>
+<p><strong>Stores</strong></p>
+<ul>
+<li>Stores list, store detail, store form (basic + business + hours; tax/service as %).</li>
+</ul>
+<p><strong>System</strong></p>
+<ul>
+<li>Device diagnostics — POS device health, status filter, test print.</li>
+<li>Logs — POS activity logs with category + time-range filters.</li>
+<li>Payments — online payment toggle + read-only Tyro EFTPOS status.</li>
+</ul>
+<h3>3. EmployeeApp — Staff Mobile App</h3>
+<p>Staff-facing app for shifts, timesheets, leave, inventory tasks, and delivery-agent duties. Zustand-backed caching, themed, with OTP-based auth.</p>
+<p><strong>Auth &amp; Onboarding</strong></p>
+<ul>
+<li>Splash, onboarding carousel.</li>
+<li>Login, OTP verification, forgot-password, reset-password flows.</li>
+</ul>
+<p><strong>Home Dashboard</strong></p>
+<ul>
+<li>Current/next shift with clock-in state, work-shift status, task list, and quick access to timesheet, leave, inventory, and activity.</li>
+</ul>
+<p><strong>Shifts &amp; Attendance</strong></p>
+<ul>
+<li>Shift screen — clock-in / clock-out, break start / end, with GPS location capture and optional photo, plus shift tasks.</li>
+<li>Shift start screen — geolocation validation ("Too far" when outside range), permission handling, late-arrival awareness.</li>
+<li>Shift comments — leave comments/notes on a shift.</li>
+<li>Open shifts — browse unclaimed open shifts, claim/pick-up, approval flow.</li>
+<li>Calendar — animated week strip + date picker, cached shift schedule.</li>
+<li>Timesheet — total hours, daily totals, breaks, overtime, earnings.</li>
+</ul>
+<p><strong>Leave Management</strong></p>
+<ul>
+<li>Leave screen — leave balance (available/used, low-balance + short-notice warnings), summaries, submitted requests with status, urgent flag.</li>
+<li>Leave submit — multi-step: category, description, duration, country selection.</li>
+<li>Leave chat — per-request chat thread with approve/reject/document-request messages.</li>
+</ul>
+<p><strong>Inventory</strong></p>
+<ul>
+<li>Inventory list — ingredients with Available/Low Stock/Expiring/Unavailable states, search + filters.</li>
+<li>Inventory dashboard — recent stock movements (adjustments, transfers).</li>
+<li>Low stock and expiring-soon lists.</li>
+<li>Ingredient details — stock, unit, expiry, daily usage, linked menu items/modifiers, per-ingredient alert toggle.</li>
+<li>Incoming — pending transfer requests with Accept / Reject (full or partial).</li>
+<li>Outgoing — stock-out records: transfers, wastage, adjustments.</li>
+<li>All activity — stock In / Out / Transfer / Adjustment feed.</li>
+</ul>
+<p><strong>Delivery Agent</strong></p>
+<ul>
+<li>Delivery agent home — on-duty / off-duty toggle, "My Deliveries", per-order Call + Navigate, mark picked-up / delivered, background location pings.</li>
+<li>Delivery batches — active / completed / cancelled batches, duty derived from shifts.</li>
+<li>Batch detail — ordered stops, per-stop pickup/delivery status, Call + Navigate, completion.</li>
+<li>Order detail — customer, delivery address, items, pickup location, status transitions.</li>
+</ul>
+<p><strong>Other</strong></p>
+<ul>
+<li>Notifications — open-shift availability, shift-claim approvals, release-request rejections.</li>
+<li>Task details — view/complete assigned tasks.</li>
+<li>Profile — employee info, access code screen, settings.</li>
+<li>Personal details — edit profile with validation.</li>
+<li>Change password; settings (personal details, theme).</li>
+</ul>
+<h3>4. customer-app — Diner Mobile App</h3>
+<p>A lightweight diner ordering app; a device is linked to a restaurant/chain via an access code, then customers register and order.</p>
+<p><strong>Setup &amp; Auth</strong></p>
+<ul>
+<li>Setup — link the device to a chain/restaurant via access code (handles invalid-code and unlinked-chain errors).</li>
+<li>Login — phone/identity login; detects unlinked device and offers to unlink/re-setup.</li>
+<li>Register — new customer capture (first/last name required).</li>
+</ul>
+<p><strong>Ordering</strong></p>
+<ul>
+<li>Restaurant picker — choose the restaurant before ordering.</li>
+<li>Order screen — full menu browse with categories, items, nested modifiers (required-selection enforcement), quantity, and special-instruction notes; supports Dine-in (table required), Pickup, and Delivery (address required); cart + checkout.</li>
+<li>Order confirmation — post-checkout confirmation screen.</li>
+<li>Order history — past orders grouped by type (Dine-in / Pickup / Delivery).</li>
+</ul>
+</div></section>
+<section class="doc-section part-banner" id="part-ii-feature-deep-dives-ancillary-apps"><div class="sec-inner">
+<h2 class="part-title">Part II — Feature Deep-Dives &amp; Ancillary Apps</h2>
+</div></section>
+<section class="doc-section" id="platform-capabilities"><div class="sec-inner">
+<h2 class="sec-title">Platform Capabilities (from design / implementation docs)</h2>
+<h3>Australian Payroll &amp; Tax (ATO-compliant)</h3>
+<p>Two complementary systems: a native in-app payroll engine and a Xero integration.</p>
+<p><strong>Native payroll engine (<code>payroll-au</code> module):</strong></p>
+<ul>
+<li><strong>Australian tax withholding calculations</strong> for the 2024-25 financial year — progressive income-tax brackets ($0-$18,200 tax-free through 45% above $180k), Low Income Tax Offset (LITO, up to $700), Medicare Levy (2% with thresholds), and HELP/HECS repayment (19 brackets, 1-10%).</li>
+<li><strong>Superannuation Guarantee</strong> at 11.5% with eligibility checks per employee.</li>
+<li><strong>Employee tax declarations</strong> — TFN, residency status, tax-free-threshold claim, stored with historical/audit trail; multi-financial-year support.</li>
+<li><strong>Payroll runs</strong> — admin creates a run for any pay period; system auto-finds active employees, calculates tax/Medicare/HELP/super, and generates payslips. Runs move through Draft → Approved → Finalized (finalized runs are immutable).</li>
+<li><strong>Payslips &amp; YTD</strong> — employees view their own payslips and year-to-date summaries (gross, tax, net, super); admins get per-restaurant payroll summaries and per-employee YTD reports.</li>
+<li><strong>Standalone tax calculator</strong> page with real-time calculations broken down by pay period.</li>
+<li>Multi-tenant isolation by chain; JWT + feature-access guards; TFN handling flagged for encryption in production.</li>
+</ul>
+<p><strong>Xero Payroll AU integration (<code>xero</code> module):</strong></p>
+<ul>
+<li><strong>OAuth2 connect/disconnect</strong> to Xero; scheduled and manual sync with an approval workflow (preview → email → approve).</li>
+<li><strong>Employee mapping with full pay rates</strong> — auto-creates matching Xero earnings rates from each Position's pay rates (BASE, SATURDAY, SUNDAY, PUBLIC_HOLIDAY, OVERTIME, CASUAL_LOADING with their multipliers) and pushes a complete pay template.</li>
+<li><strong>Per-rate-type timesheet sync</strong> — categorizes shift hours by day-of-week (Mon-Fri ordinary, &gt;8h overtime, Sat/Sun penalty rates) and sends separate timesheet lines per earnings rate; duplicate detection before push.</li>
+<li><strong>Pay-run / payslip fetch-back</strong> — polls Xero pay runs, imports finalized payslips into the local Payslip table so employees see them in-app; maps wages/tax/super/Medicare/HELP fields.</li>
+<li><strong>Tracking categories</strong> auto-created (restaurant → Xero Location); idempotency keys and 429 rate-limit handling.</li>
+</ul>
+<h3>Cart Abandonment Recovery</h3>
+<ul>
+<li><strong>Automated abandoned-cart detection</strong> — cron marks carts abandoned after an inactivity window and records a <code>CartAbandonment</code>.</li>
+<li><strong>Scheduled recovery emails/SMS</strong> — auto-schedules a recovery message at a configurable delay after abandonment (master auto-send toggle); a per-minute cron sends when due.</li>
+<li><strong>Configurable templates</strong> with rich variable substitution (customer name, cart value, item count, restaurant, recovery link, itemized cart, abandoned/expiry dates, discount code) for both email and SMS.</li>
+<li><strong>Discount/incentive settings</strong> to attach a promo code to recovery messages.</li>
+<li><strong>Secure one-time recovery links</strong> — 64-char tokens, configurable expiry (default 7 days), single-use; public no-auth recovery page that restores the cart to the customer's session and redirects to the restaurant menu.</li>
+<li><strong>Analytics</strong> — emails sent, click rate, recovered/converted count, conversion rate, revenue recovered, average conversion time; per-email tracking of clicked/recovered/recovery-value/conversion-time.</li>
+<li>Manual single-send and bulk-send actions for admins.</li>
+</ul>
+<h3>Menu Engineering AI</h3>
+<ul>
+<li><strong>Menu Engineering Matrix analysis</strong> — classifies each menu item into STAR (high profit/high popularity), PLOW_HORSE (low profit/high popularity), PUZZLE (high profit/low popularity), or DOG (low profit/low popularity) over a configurable date range.</li>
+<li><strong>Profitability &amp; popularity metrics</strong> computed from OrderItem sales data vs. item cost/price (assumes 70% margin when cost missing).</li>
+<li><strong>Configurable thresholds</strong> — profitability by Median / 25th-percentile / custom; popularity by equal-distribution / median / custom; minimum sales-volume filter; include/exclude inactive items.</li>
+<li><strong>AI-powered recommendations</strong> via GPT-4o-mini — strategic insights, quick wins, warnings, and item-specific actions (e.g., suggested ~8% price increase for Plow Horses); gracefully degrades to rule-based recommendations without OpenAI.</li>
+<li><strong>Quota &amp; cost tracking</strong> — token-based usage via QuotaGuard, results stored in the AIOperation table; requires the OPEN_AI module.</li>
+</ul>
+<h3>Delivery Agent System &amp; Customer Kiosk</h3>
+<p><strong>In-house delivery (dispatch → driver → live tracking):</strong></p>
+<ul>
+<li><strong>Per-restaurant feature flag</strong> (<code>ownDeliverySystemEnabled</code>) with configurable GPS ping interval; endpoints 403 when disabled.</li>
+<li><strong>Admin dispatch</strong> — list agents (on-duty + active count), view assignable orders, batch-assign multiple orders to a driver in sequence, unassign pre-transit; Mapbox map with order pins, store marker, route line, and "Nearest 3/5" helpers.</li>
+<li><strong>Driver app (Employee App)</strong> — on-duty toggle, ordered stop list, per-stop Navigate/Call/advance-status (Picked Up → In Transit → Delivered), 15s foreground GPS pings while on duty.</li>
+<li><strong>Live real-time tracking</strong> via Socket.IO — events for assigned/unassigned/status-changed/agent-location; public per-order tracking token.</li>
+<li><strong>Customer notifications</strong> on assignment via SMS + email with a public tracking link.</li>
+<li><strong>Public customer tracking page</strong> — Mapbox map with pickup/dropoff/driver markers, socket updates with 30s polling fallback, Call Driver button.</li>
+<li><strong>GPS trail</strong> stored append-only (lat/lng/accuracy/heading/speed/battery) plus a one-per-agent status cache.</li>
+</ul>
+<p><strong>Customer self-serve kiosk app (React Native):</strong></p>
+<ul>
+<li><strong>Staff-provisioned device</strong> — an employee sets up the device once with a 6-digit POS access code, binding it to one restaurant/chain.</li>
+<li><strong>Customer ordering loop</strong> — phone-OTP login → register if new → menu auto-loaded from the provisioned restaurant → checkout → confirmation → auto-logout after 8s for the next customer.</li>
+<li><strong>Device binding persists</strong> across customer sessions; staff can "unlink device" to re-provision. Single-build-per-install, no multi-tenant picker.</li>
+</ul>
+<h3>Loyalty &amp; Digital Wallet</h3>
+<ul>
+<li><strong>Apple Wallet &amp; Google Wallet loyalty cards</strong> — members add a rewards/loyalty pass to their phone; issuing status exposed via <code>/customer/loyalty/wallet/status</code> (appleConfigured/googleConfigured).</li>
+<li><strong>Live auto-updating points</strong> — when a member earns or redeems points (completing an order at POS/online, redeeming at POS, or admin point adjustments), the card balance updates on the phone with no customer action. Apple uses APNs push + pass pull from a public <code>PASS_WEB_SERVICE_URL</code>; Google patches the loyalty object directly (outbound only).</li>
+<li>Non-blocking wallet refresh fired on point changes; production requires Google publishing access for non-test accounts.</li>
+</ul>
+<h3>Stripe Subscription Billing (GridPos → chain)</h3>
+<ul>
+<li><strong>Plan-gated subscriptions</strong> — chains sign up, pick a plan, and are locked (PENDING) until first payment succeeds; free plans activate immediately. Status lifecycle PENDING → ACTIVE → PAST_DUE/CANCELLED.</li>
+<li><strong>Hosted Checkout + Customer Portal</strong> — no card data touches GridPos servers (PCI handled by Stripe); card saved on the Stripe Customer for off-session charges.</li>
+<li><strong>Plan upgrades/downgrades with proration</strong> (always-invoice), with Checkout fallback for never-paid chains.</li>
+<li><strong>Paid add-ons</strong> — recurring fixed-price add-ons become Stripe subscription items (auto-renew, prorated); one-time/custom-priced (e.g. AI tokens) charge off-session; cancel detaches the item.</li>
+<li><strong>Webhook-driven status sync</strong> (checkout completed, invoice paid/failed, subscription updated/deleted) with signature verification.</li>
+<li><strong>Two-layer access enforcement</strong> — backend FeatureAccessService (ACTIVE/TRIAL only on <code>@RequireModule</code> endpoints) and frontend <code>_app.tsx</code> redirect to <code>/billing</code>.</li>
+<li><strong>"Subscription ending soon" reminder emails</strong> — daily cron at 7/3/1 days before renewal, deduped.</li>
+</ul>
+<h3>Tyro Payments (online + terminal)</h3>
+<p>Two distinct integrations, both separate from Stripe (which is subscription-only):</p>
+<p><strong>Tyro Connect / nPay (online card payments on the customer web app):</strong></p>
+<ul>
+<li><strong>Per-chain provider selection</strong> (Stripe or Tyro) with per-restaurant <code>tyroLocationId</code>; both run side-by-side.</li>
+<li><strong>Server-authoritative payment flow</strong> — backend creates a Tyro pay request (OAuth2 client-credentials, ~12h cached token), returns <code>{id, paySecret}</code>; browser pays via Tyro.js card form; server re-verifies with Tyro (status SUCCESS + amount matches quoted total) inside the order DB transaction before the order row exists. Replay-protected (one payment = one order).</li>
+<li>AUD-only, amounts in cents; credentials server-side only; supports scheduled-order path.</li>
+<li><strong>Webhook endpoint</strong> with HMAC-SHA256 verification (currently a logging stub — event routing/reconciliation pending).</li>
+<li><strong>Certification status:</strong> not yet certification-ready — happy-path online payment built (Visa/MC/AMEX/JCB all work); missing manual auth/capture, refund, void, retrieve-refund, and real webhook event processing; optional saved-pay-method reuse not built.</li>
+</ul>
+<p><strong>Tyro EFTPOS terminal (in-person, PosSystem):</strong> separate native-SDK integration for in-store card payments (not part of the nPay online certification).</p>
+<h3>Super Admin &amp; Dynamic Module-Based Plans</h3>
+<ul>
+<li><strong>Dedicated super-admin app</strong> (separate Next.js app on port 4300) with its own auth — login, refresh, profile, create-super-admin; JWT type <code>super_admin</code> isolated from regular admin tokens; bcrypt passwords, httpOnly refresh cookies.</li>
+<li><strong>Module registry</strong> — toggleable feature modules (Menu Management, Ordering, Inventory, Loyalty, Roster, Reports, SMS Marketing, Email Campaigns, Reviews, CMS Page Builder, AI Voice Agents, Cart Abandonment, and more).</li>
+<li><strong>Dynamic plans</strong> — plans compose arbitrary module sets plus configurable limits (max restaurants, orders/month, users, menu items; -1 = unlimited). Example tiers: Basic $29, Professional $99, Enterprise $299.</li>
+<li><strong>Per-tenant subscriptions &amp; usage tracking</strong> — chains link to a plan; module access derived from plan; per-billing-period usage records (e.g., order counts).</li>
+<li><strong>Feature-flag enforcement</strong> — <code>FeatureFlagsService.canAccess()</code> + <code>ModuleAccessGuard</code>/<code>@RequiresModule</code> decorator return "upgrade your plan" 403s for modules outside the plan.</li>
+</ul>
+<h3>Infrastructure &amp; Deployment</h3>
+<ul>
+<li><strong>Monorepo</strong> (<code>@nrpos/*</code>) with Bun workspaces — apps (api NestJS, admin-panel/web Next.js, super-admin, customer-web-app) and libs (common, core, prisma).</li>
+<li><strong>Prisma / PostgreSQL</strong> with Redis; Socket.IO for realtime.</li>
+<li><strong>Docker</strong> — multi-stage BuildKit builds with cache mounts, Alpine runtime images, health checks; dev via <code>docker-dev.sh</code>, prod via <code>docker-compose.prod.yml</code>.</li>
+<li><strong>CI/CD</strong> — GitHub Actions build API + admin images to GHCR; server pulls via Komodo + <code>scripts/deploy.sh</code>. Secrets like <code>NEXT_PUBLIC_MAPBOX_TOKEN</code> forwarded as Docker build-args; <code>ENCRYPTION_KEY</code> required for Tyro credential storage.</li>
+<li><strong>Quality gates</strong> — Husky pre-commit/commit-msg/pre-push hooks (lint-staged, conventional commits, type-check, build check).</li>
+</ul>
+</div></section>
+<section class="doc-section" id="marketing-site-ancillary-apps"><div class="sec-inner">
+<h2 class="sec-title">Marketing Site &amp; Ancillary Apps</h2>
+<h3>GridPos Marketing Website (<code>/GridPos</code>)</h3>
+<p>A static marketing/brochure site (HTML/CSS/JS, built via <code>build.js</code>, deployed to Vercel) for the GridPos product — positioned as an all-in-one "smart work tools" platform for deskless/restaurant teams ("Helping 1,200,000+ managers and employees", "Trusted by over 80,000 companies").</p>
+<ul>
+<li><strong><code>index.html</code></strong> — main landing page. Pitches consolidating ~10 apps into one: scheduling (drag-and-drop shifts, recurring templates, shift swaps), GPS time clock with geofencing and payroll export, digital checklists/forms/workflows, company chat + updates feed + surveys, mobile training/courses/knowledge base, and HR/engagement tools. Emphasizes cost reduction, AI-powered tools, audit-readiness, and integrations.</li>
+<li><strong><code>products.html</code></strong> — product/feature detail page focused on team communication: multi-language updates, one-click broadcasts to the whole team, sharing news/celebrations/milestones, and engagement tracking/measurement.</li>
+<li><strong><code>support/index.html</code></strong> — Support Center with an FAQ and a "Send Us a Message" contact form.</li>
+<li><strong><code>privacy/index.html</code></strong> — Privacy Policy for the Grid POS Employee App (information collected, use, sharing, security, retention, user rights, contact, change log).</li>
+</ul>
+<p><strong>Grid Assist — AI Voice Agent (claim-business flow):</strong></p>
+<p>A lead-gen funnel that lets a restaurant owner claim a custom AI phone agent, marketed as the "#1 AI Assistant for POS Operations" and a "24/7 AI Voice Agent for your Restaurant."</p>
+<ul>
+<li><strong><code>grid-assist.html</code></strong> — landing page for the Grid Assist voice agent with a "Try Grid Assist" CTA and demo conversation snippets (placing an order), plus a satisfaction/performance mock.</li>
+<li><strong><code>claim-business.html</code></strong> — "Claim your AI Agent" flow. The owner searches for their business using place-lookup APIs (Google Places, Foursquare Places, and OpenStreetMap Nominatim/Photon as fallbacks) and answers a short intake (full name, best phone number, best email), stored as claim payload in sessionStorage.</li>
+<li><strong><code>confirm-restaurant.html</code></strong> — shows the matched business on a Leaflet/Carto map with its details and a "Yes, This Is My Business" confirmation step before proceeding.</li>
+<li><strong><code>grid-assist-agent.html</code></strong> — "Your AI Phone Agent" live demo. Embeds an <strong>ElevenLabs voice widget</strong> so the owner can have a live conversation with their restaurant's custom Voice AI (place a delivery order, book a reservation, ask hours/menu, modify/cancel an order) by tapping a phone button.</li>
+</ul>
+<h3>Slideshow — Digital Signage / TV Menu Display</h3>
+<p>Two Python (Tkinter + Pillow) desktop slideshow players, packaged as standalone executables (PyInstaller <code>SlideshowPlayer.spec</code>).</p>
+<ul>
+<li><strong><code>nrpos/apps/slideshow/slideshow.py</code></strong> — the production GridPos TV Display app. A device authenticates with a <strong>6-digit access code</strong> against the GridPos API (<code>/tv-slideshow/device/auth</code>, <code>x-tv-token</code> header, token persisted to <code>~/.nrpos_tv_config.json</code> for auto-login). It then lists the restaurant's configured <strong>screens</strong>, and playing one enters fullscreen and streams that screen's slideshow items from <code>/tv-slideshow/device/screens/{id}/slideshow</code> — remote-managed images (and video placeholders) with per-item durations and a configurable interval. Controls: ESC/click to exit, SPACE to pause; branded dark UI; refresh/logout/re-provision. This is the digital-signage / in-store TV menu-board feature, with content managed from the admin panel.</li>
+<li><strong><code>/slideshow/slideshow.py</code></strong> — an earlier/simpler standalone prototype: a fixed menu of demo "screens" cycling hardcoded placeholder images fullscreen (no API/auth). The proof-of-concept precursor to the API-connected version.</li>
+</ul>
+<h3>Tax Calculator (<code>/tax-calculator/index.html</code>)</h3>
+<p>A standalone single-file (HTML/CSS/JS) <strong>Australian Pay &amp; Tax Calculator</strong> with a dark UI. Takes a salary at any pay frequency (year/month/fortnight/week/day/hour) and computes take-home pay across tax years <strong>2023-24, 2024-25, 2025-26</strong>. Handles residency type (Australian resident / foreign resident / working holiday maker), ordinary hours + overtime, superannuation (rate, salary-includes-super, salary sacrifice), pre-tax and work deductions, Medicare levy &amp; surcharge (private hospital cover, single/family status), HELP/HECS student-loan repayment, and LITO tax offset — presenting a weekly/fortnightly/monthly/annual summary. A public/standalone companion to the in-app payroll tax calculator.</p>
+</div></section>
+<section class="doc-section" id="data-model-appendix"><div class="sec-inner">
+<h2 class="sec-title">Data Model Appendix</h2>
+<p>The platform's PostgreSQL schema (via Prisma) comprises <strong>67 core data models</strong> spanning every domain. Grouped:</p>
+<ul>
+<li><strong>Tenancy &amp; org</strong>: <code>RestaurantChain</code>, <code>Restaurant</code>, <code>Department</code>, <code>Position</code>, <code>EmployeePosition</code>, <code>Role</code>, <code>User</code>, <code>UserDocument</code>, <code>UserNote</code>, <code>Table</code>.</li>
+<li><strong>Menu &amp; catalog</strong>: <code>MenuCategory</code>, <code>MenuItem</code>, <code>Modifier</code>, <code>ModifierGroup</code>, <code>ModifierSet</code>, <code>ModifierOption</code>, <code>ModifierMenuOption</code>, <code>ModifierCombination</code>, <code>MenuItemModifier</code>, <code>MenuItemModifierSet</code>, <code>MenuItemIngredient</code>, <code>OrderItemModifier</code>, <code>OrderItemModifierMenu</code>, <code>Ingredient</code>.</li>
+<li><strong>Orders &amp; payments</strong>: <code>Order</code>, <code>OrderItem</code>, <code>Payment</code>, <code>Discount</code>, <code>Tax</code>, <code>DeliveryOrder</code>, <code>Reservation</code>.</li>
+<li><strong>Customers &amp; loyalty</strong>: <code>Customer</code>, <code>LoyaltyAccount</code>, <code>CustomerVoucher</code>, <code>Voucher</code>, <code>Review</code>.</li>
+<li><strong>Inventory &amp; supply</strong>: <code>InventoryCategory</code>, <code>InventoryItem</code>, <code>InventoryBatch</code>, <code>InventoryLocation</code>, <code>InventoryMovement</code>, <code>InventoryAdjustment</code>, <code>InventoryTransfer</code>, <code>InventoryTransferItem</code>, <code>Supplier</code>, <code>SupplierItem</code>, <code>SupplierContract</code>, <code>PurchaseOrder</code>, <code>PurchaseOrderItem</code>.</li>
+<li><strong>Workforce &amp; scheduling</strong>: <code>Shift</code>, <code>ShiftTemplate</code>, <code>ShiftTemplateTask</code>, <code>ShiftTask</code>, <code>ShiftTaskAssignment</code>, <code>ShiftRecurringPattern</code>, <code>ShiftClaim</code>, <code>ShiftRelease</code>, <code>ShiftSwapRequest</code>, <code>BulkShiftAssignment</code>, <code>AttendanceRecord</code>, <code>ActivityRecord</code>, <code>EmployeeAvailability</code>, <code>TimeOffRequest</code>, <code>Holiday</code>.</li>
+<li><strong>Comms &amp; system</strong>: <code>Email</code>, <code>Notification</code>.</li>
+</ul>
+<p>(Additional models exist for payroll — TaxConfiguration, PayrollRun, Payslip, etc. — plus subscription/plan/module, CMS, AI agent/call-log, cart-abandonment, support-ticket, backup, and lead tables layered on top.)</p>
+</div></section>
+<section class="doc-section" id="notes-on-scope"><div class="sec-inner">
+<h2 class="sec-title">Notes on Scope</h2>
+<p>This document covers the GridPos platform as requested. Explicitly excluded (per instruction): <code>coffee-landing</code>, <code>EmployeeAppIos</code>, and <code>gridpos-next</code>. The <code>GridPos</code> marketing site, <code>slideshow</code>, and <code>tax-calculator</code> are included as ancillary GridPos surfaces.</p>
+<p>Some capabilities are documented as <strong>built and shipped</strong>, and a few are noted as <strong>in-progress / planned</strong> where the source or design docs flag them (e.g. Tyro nPay online-payment certification is happy-path only; STP/ATO direct submission for payroll is a future enhancement; the Tyro nPay webhook handler is currently a logging stub). These are called out inline in their respective sections.</p>
+</div></section>
+    </div>
+
+    <footer>
+      <div class="inner">
+        <span>GridPos · Complete platform feature reference &amp; flow diagrams</span>
+        <span>Multi-tenant restaurant OS · <b>Australia-first</b> · chain-ready</span>
+      </div>
+    </footer>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('themeToggle');
+  function cur(){var a=root.getAttribute('data-theme');return a?a:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+  function sync(){btn.textContent=cur()==='dark'?'☀':'☾';}
+  btn.addEventListener('click',function(){root.setAttribute('data-theme',cur()==='dark'?'light':'dark');sync();});
+  sync();
+})();
+</script>
